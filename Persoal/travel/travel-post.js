@@ -105,8 +105,9 @@
       ? renderFlightEndpoints(d)
       : '<div class="travel-leg-route">' + esc((d.from || "待补充") + " → " + (d.to || "待补充")) + '</div>';
 
+    var fullClass = d.fullWidth ? " is-full" : "";
     return (
-      '<div class="travel-leg-card">' +
+      '<div class="travel-leg-card' + fullClass + '">' +
         '<div class="travel-leg-head">' +
           '<div class="travel-leg-head-left">' +
             '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
@@ -148,13 +149,21 @@
           return '<span class="travel-stop-node">' + esc(s) + '</span>';
         }).join("");
 
-        var legsHtml = renderLeg("outbound", "去程 · Outbound", item.outbound);
-        if (item.midways && item.midways.length) {
-          item.midways.forEach(function (m, idx) {
-            legsHtml += renderLeg("midway", m.label || ("途中 · 0" + (idx + 1)), m);
-          });
+        var hasSingleFullMidway = item.midways && item.midways.length === 1 && item.midways[0].fullWidth && !(item.outbound && item.outbound.subLegs) && !(item.inbound && item.inbound.subLegs);
+        var legsHtml = "";
+        if (hasSingleFullMidway) {
+          legsHtml += renderLeg("outbound", "去程 · Outbound", item.outbound);
+          legsHtml += renderLeg("inbound", "回程 · Inbound", item.inbound);
+          legsHtml += renderLeg("midway", item.midways[0].label || "当地交通", item.midways[0]);
+        } else {
+          legsHtml += renderLeg("outbound", "去程 · Outbound", item.outbound);
+          if (item.midways && item.midways.length) {
+            item.midways.forEach(function (m, idx) {
+              legsHtml += renderLeg("midway", m.label || ("途中 · 0" + (idx + 1)), m);
+            });
+          }
+          legsHtml += renderLeg("inbound", "回程 · Inbound", item.inbound);
         }
-        legsHtml += renderLeg("inbound", "回程 · Inbound", item.inbound);
 
         sheetSlot.innerHTML =
           '<section class="travel-sheet" aria-label="出行方式与行程概览">' +

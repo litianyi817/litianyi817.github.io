@@ -1383,6 +1383,11 @@ html[data-theme="light"] .travel-leg-label.midway {
   border-left: 1px dashed var(--line-strong);
 }
 
+.travel-leg-card.is-full {
+  grid-column: 1 / -1;
+  border-left: none !important;
+}
+
 /* Dedicated Transfer Card (full width inside travel-sheet) */
 .travel-leg-card.is-transfer {
   grid-column: 1 / -1;
