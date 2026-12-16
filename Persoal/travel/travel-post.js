@@ -64,6 +64,36 @@
     );
   }
 
+  function renderSegments(segments) {
+    if (!segments || !segments.length) return "";
+    var rows = segments.map(function (seg) {
+      return (
+        '<div class="travel-seg-row">' +
+          '<span class="travel-seg-date">' + esc(seg.date) + '</span>' +
+          '<span class="travel-seg-route">' +
+            '<strong class="travel-seg-code">' + esc(seg.fromCode) + '</strong> ' +
+            '<span class="travel-seg-name">' + esc(seg.from) + '</span>' +
+            '<span class="travel-seg-time">(' + esc(seg.depTime) + ')</span>' +
+            ' <span class="travel-seg-arrow">→</span> ' +
+            '<strong class="travel-seg-code">' + esc(seg.toCode) + '</strong> ' +
+            '<span class="travel-seg-name">' + esc(seg.to) + '</span>' +
+            '<span class="travel-seg-time">(' + esc(seg.arrTime) + ')</span>' +
+          '</span>' +
+          '<span class="travel-seg-carrier">' + esc(seg.carrier) + '</span>' +
+        '</div>'
+      );
+    }).join("");
+    return (
+      '<div class="travel-segments">' +
+        '<div class="travel-segments-head">' +
+          '<span class="travel-stops-title">全程航段 · Flight Log</span>' +
+          '<span class="travel-seg-count">' + segments.length + ' 段</span>' +
+        '</div>' +
+        '<div class="travel-segments-list">' + rows + '</div>' +
+      '</div>'
+    );
+  }
+
   fetch("/Persoal/travel/travels.json?v=" + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (list) {
@@ -107,6 +137,7 @@
               renderLeg("outbound", "去程 · Outbound", item.outbound) +
               renderLeg("inbound", "回程 · Inbound", item.inbound) +
             '</div>' +
+            renderSegments(item.segments) +
             (stopsHtml ? '<div class="travel-stops-bar"><span class="travel-stops-title">足迹</span>' + stopsHtml + '</div>' : '') +
           '</section>' +
           '<div class="travel-body-label">正文 · Journal</div>';

@@ -1,5 +1,44 @@
 [
   {
+    "slug": "kr-jp-2026",
+    "title": "2026 暑假 · 日韩跨国之旅",
+    "date": "2026.08.20 — 2026.09.03",
+    "duration": "15 天",
+    "location": "韩国 · 日本",
+    "subtitle": "Korea & Japan",
+    "flag": "🇰🇷🇯🇵",
+    "tags": ["暑假", "韩国", "日本", "首尔", "釜山", "东京", "大阪"],
+    "summary": "十五天六段航班的东亚夏日环线：经香港飞抵首尔，南下釜山后跨海前往东京、大阪，最终经上海返回成都。",
+    "outbound": {
+      "mode": "航班",
+      "fromCode": "CAN",
+      "from": "广州白云 T3",
+      "toCode": "ICN",
+      "to": "首尔仁川 T1",
+      "carrier": "国泰航空 CX983 + CX418",
+      "note": "08.20 经香港 HKG T1 转机"
+    },
+    "inbound": {
+      "mode": "航班",
+      "fromCode": "KIX",
+      "from": "大阪关西 T1",
+      "toCode": "TFU",
+      "to": "成都天府 T2",
+      "carrier": "吉祥航空 HO1506 + HO1119",
+      "note": "09.02–09.03 经上海浦东 PVG T2 中转"
+    },
+    "segments": [
+      { "date": "08-20", "mode": "航班", "carrier": "国泰航空 CX983", "depTime": "10:10", "fromCode": "CAN", "from": "广州白云 T3", "arrTime": "11:45", "toCode": "HKG", "to": "香港 T1" },
+      { "date": "08-20", "mode": "航班", "carrier": "国泰航空 CX418", "depTime": "14:25", "fromCode": "HKG", "from": "香港 T1", "arrTime": "19:05", "toCode": "ICN", "to": "首尔仁川 T1" },
+      { "date": "08-24", "mode": "航班", "carrier": "釜山航空 BX112", "depTime": "07:50", "fromCode": "PUS", "from": "釜山金海 I", "arrTime": "10:00", "toCode": "NRT", "to": "东京成田 T1" },
+      { "date": "08-27", "mode": "航班", "carrier": "星悦航空 7G27", "depTime": "16:25", "fromCode": "HND", "from": "东京羽田 T1", "arrTime": "17:55", "toCode": "KIX", "to": "大阪关西 T1" },
+      { "date": "09-02", "mode": "航班", "carrier": "吉祥航空 HO1506", "depTime": "12:55", "fromCode": "KIX", "from": "大阪关西 T1", "arrTime": "14:20", "toCode": "PVG", "to": "上海浦东 T2" },
+      { "date": "09-03", "mode": "航班", "carrier": "吉祥航空 HO1119", "depTime": "08:10", "fromCode": "PVG", "from": "上海浦东 T2", "arrTime": "11:25", "toCode": "TFU", "to": "成都天府 T2" }
+    ],
+    "stops": ["香港转机", "首尔", "釜山", "东京", "大阪", "上海中转"],
+    "url": "/Persoal/travel/posts/kr-jp-2026.html"
+  },
+  {
     "slug": "ntu-ai-visit",
     "title": "新加坡 · NTU 跨学科人工智能访学",
     "date": "2025.01.27 — 2025.02.05",
