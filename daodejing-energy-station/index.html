@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>道法自然 · 能量平衡站 | 《道德经》互动展卷</title>
+  <meta name="description" content="以《道德经》经典智慧观照当代青年的精神内耗与自然能量平衡——古风全屏沉浸式网页汇报。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 引入多层次古风字体：马善政毛笔楷行 / 志莽行书 / 站酷小薇古风体 / 思源宋体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&family=Zhi+Mang+Xing&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 宣纸细腻肌理层 -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 60fps 水墨远山与能量微粒 Canvas -->
+  <canvas id="ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部极简浮层控制栏 -->
+  <header class="deck-header">
+    <div class="brand" id="brand-home" role="button" tabindex="0" title="回到卷首">
+      <span class="brand-seal" aria-hidden="true">道</span>
+      <div class="brand-text">
+        <strong>道法自然</strong>
+        <small>《道德经》阅读心得展卷</small>
+      </div>
+    </div>
+
+    <div class="deck-controls">
+      <button id="autoplay-btn" class="ctrl-pill" type="button" title="开启或暂停自动演播">
+        <span class="ctrl-dot" aria-hidden="true"></span>
+        <span id="autoplay-label">自动演播</span>
+      </button>
+      <button id="fullscreen-btn" class="ctrl-pill" type="button" title="全屏演示 (F)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="fullscreen-label">全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 原生全屏页面舞台（100vh，无上下滚动条，丝滑转场切换） -->
+  <main id="deck-stage" class="deck-stage" aria-live="polite">
+    <!-- Slide 0: 卷首序幕 -->
+    <section class="slide slide-hero is-active" data-slide="0" data-stages="2" data-label="卷首 · 序幕">
+      <div class="slide-inner hero-layout">
+        <div class="hero-main">
+          <div class="eyebrow anim-item" style="--d: 0.08s">
+            <span class="eyebrow-badge">国学经典研读 · 《道德经》专题</span>
+            <span class="eyebrow-divider">❖</span>
+            <span>当东方古老哲学遇见自然能量观</span>
+          </div>
+
+          <h1 class="hero-calligraphy anim-item" style="--d: 0.2s">
+            道法自然
+          </h1>
+          <p class="hero-sub-brand anim-item" style="--d: 0.34s">
+            —— 能量平衡站 · 当代心境调频展卷 ——
+          </p>
+
+          <!-- 第 2 步点击后渐进展开导语 -->
+          <div class="hero-reveal-box stage-target" data-reveal-stage="1">
+            <p class="hero-lead">
+              两千五百年前，老子以五千言观照天地运转与人心起伏。<br />
+              面对信息过载与精神内耗，我们重读《道德经》——像自然界借风、引水、聚光一样，学习如何<strong>顺势而为、减少内耗、让生命能量持久流转</strong>。
+            </p>
+            <div class="hero-pillars">
+              <div class="pillar-item">
+                <span class="pillar-num">壹</span>
+                <div>
+                  <strong>观心三态</strong>
+                  <small>能量平衡与转化率</small>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">贰</span>
+                <div>
+                  <strong>七味处方</strong>
+                  <small>经典原文与深度心得</small>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">叁</span>
+                <div>
+                  <strong>今日一签</strong>
+                  <small>随机抽取灵感签文</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="click-cue anim-item" style="--d: 0.55s">
+            <span class="cue-ring"></span>
+            <span id="hero-cue-text">轻点屏幕任意处，或按空格键展开卷首导语</span>
+          </div>
+        </div>
+
+        <aside class="hero-plaque-wrap anim-item" style="--d: 0.28s">
+          <div class="scroll-plaque">
+            <div class="vertical-poem">
+              <p>致虚极，守静笃。</p>
+              <p>万物并作，吾以观复。</p>
+            </div>
+            <div class="plaque-meta">
+              <span class="vertical-source">老子 · 道德经第十六章</span>
+              <span class="cinnabar-seal stamp-anim">道法<br />自然</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 1: 壹 · 观心三态（能量平衡仪） -->
+    <section class="slide slide-meter" data-slide="1" data-stages="3" data-label="壹 · 观心三态">
+      <div class="slide-inner meter-layout">
+        <div class="slide-top-head">
+          <div class="head-left">
+            <span class="chapter-roman">壹</span>
+            <div>
+              <p class="kicker">ENERGY BALANCE · 观心三态</p>
+              <h2 class="slide-heading">为什么说《道德经》是一套“能量平衡学”？</h2>
+            </div>
+          </div>
+          <p class="head-hint">点击画面依次演示三态变化，或直接点选下方状态卡</p>
+        </div>
+
+        <!-- 三态一键卡 -->
+        <div class="state-tabs" role="tablist" aria-label="心境三态">
+          <button class="state-tab" type="button" data-state="low" data-no-advance="true">
+            <span class="tab-tag low">第一态 · 停滞</span>
+            <strong>低迷拖延 · 能量淤塞</strong>
+            <small>转化率 38%</small>
+          </button>
+          <button class="state-tab" type="button" data-state="high" data-no-advance="true">
+            <span class="tab-tag high">第二态 · 过载</span>
+            <strong>深夜内卷 · 精神过充</strong>
+            <small>转化率 52%</small>
+          </button>
+          <button class="state-tab active" type="button" data-state="balanced" data-no-advance="true">
+            <span class="tab-tag balanced">第三态 · 玄同</span>
+            <strong>道法自然 · 黄金平衡</strong>
+            <small>转化率 94%</small>
+          </button>
+        </div>
+
+        <div class="meter-stage-card">
+          <div class="meter-left">
+            <div class="meter-status-bar">
+              <span id="meter-badge" class="status-badge balanced">玄同态 · 道法自然</span>
+              <span class="efficiency-readout">有效转化率 <strong id="meter-efficiency">94%</strong></span>
+            </div>
+
+            <div class="wave-stage" id="wave-stage">
+              <svg id="wave-svg" viewBox="0 0 560 175" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.26" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="88" x2="560" y2="88" stroke="rgba(27,33,30,0.12)" stroke-dasharray="4 6" />
+                <path id="wave-area" fill="url(#waveFill)" />
+                <path id="wave-path" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="wave-axis">
+                <span>停滞低迷</span>
+                <span>玄同平衡（黄金区间）</span>
+                <span>过载内耗</span>
+              </div>
+            </div>
+
+            <div class="energy-tip-box">
+              <span class="tip-dot" aria-hidden="true"></span>
+              <p id="meter-tip"></p>
+            </div>
+          </div>
+
+          <div class="meter-right">
+            <div class="diagnosis-panel" id="diagnosis-panel">
+              <p class="diagnosis-label">《道德经》状态映照</p>
+              <h3 id="meter-title" class="diagnosis-title">「顺势而为，方得高转化率」</h3>
+              <blockquote class="diagnosis-quote">
+                <p id="meter-quote">人法地，地法天，天法道，道法自然。</p>
+                <footer id="meter-chapter">《道德经 · 第二十五章》</footer>
+              </blockquote>
+              <p id="meter-diagnosis" class="diagnosis-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slides 2..8: 由 app.js 根据 data.js 自动生成 7 个独立全屏典籍展页 -->
+    <div id="dynamic-slides-anchor" hidden></div>
+
+    <!-- Slide 9: 叁 · 今日一签（收尾彩蛋） -->
+    <section class="slide slide-fortune" data-slide="9" data-stages="1" data-label="叁 · 今日一签">
+      <div class="slide-inner fortune-layout">
+        <div class="slide-top-head">
+          <div class="head-left">
+            <span class="chapter-roman">叁</span>
+            <div>
+              <p class="kicker">CLOSING ORACLE · 收尾彩蛋</p>
+              <h2 class="slide-heading">今日一签 · 道德经能量签</h2>
+            </div>
+          </div>
+          <p class="head-hint">轻点竹筒或按钮，随机为现场抽取一支古典灵感签</p>
+        </div>
+
+        <div class="fortune-stage">
+          <div class="tube-column">
+            <div id="bamboo-tube" class="bamboo-tube" role="button" tabindex="0" data-no-advance="true" aria-label="点击摇动签筒换一支能量签">
+              <svg viewBox="0 0 220 260" class="tube-svg" aria-hidden="true">
+                <g class="sticks-group">
+                  <rect x="78" y="34" width="9" height="105" rx="3" fill="#D9B982" stroke="#8C6239" stroke-width="1.2" transform="rotate(-11 82 130)" />
+                  <rect x="92" y="24" width="9" height="115" rx="3" fill="#E3C794" stroke="#8C6239" stroke-width="1.2" transform="rotate(-4 96 130)" />
+                  <rect id="lucky-stick" x="106" y="18" width="10" height="122" rx="3" fill="#EBD3A7" stroke="#B23A2B" stroke-width="1.6" />
+                  <rect x="120" y="26" width="9" height="112" rx="3" fill="#DFC08A" stroke="#8C6239" stroke-width="1.2" transform="rotate(5 124 130)" />
+                  <rect x="133" y="36" width="9" height="102" rx="3" fill="#D5B378" stroke="#8C6239" stroke-width="1.2" transform="rotate(12 137 130)" />
+                </g>
+                <path d="M58 108 L162 108 L154 228 C153 238 135 245 110 245 C85 245 67 238 66 228 Z" fill="#235D53" stroke="#183F38" stroke-width="2" />
+                <ellipse cx="110" cy="108" rx="52" ry="11" fill="#183F38" stroke="#2D7468" stroke-width="1.5" />
+                <path d="M61 148 Q110 158 159 148" fill="none" stroke="#C89B54" stroke-width="2" opacity="0.85" />
+                <path d="M64 198 Q110 207 156 198" fill="none" stroke="#C89B54" stroke-width="2" opacity="0.85" />
+                <polygon points="110,158 132,174 110,190 88,174" fill="#F5F0E6" stroke="#C89B54" stroke-width="1.5" />
+                <text x="110" y="179" text-anchor="middle" fill="#B23A2B" font-size="16" font-family="'Ma Shan Zheng', 'KaiTi', serif">道</text>
+              </svg>
+            </div>
+
+            <button id="draw-btn" class="btn-primary" type="button" data-no-advance="true">
+              摇一摇 · 换一支能量签
+            </button>
+            <p class="tube-hint">内置 12 支精选签文 · 谢谢聆听</p>
+          </div>
+
+          <div class="fortune-result-column">
+            <div class="fortune-card" id="fortune-card">
+              <div class="fortune-active-view" id="fortune-active">
+                <div class="fortune-card-top">
+                  <span id="f-code" class="fortune-code">第一签 · 上上签</span>
+                  <span id="f-keyword" class="fortune-keyword">顺势借力</span>
+                </div>
+
+                <div class="fortune-main-row">
+                  <h3 id="f-title" class="fortune-title">上善若水</h3>
+                  <span id="f-chapter" class="fortune-chapter">《道德经 · 第八章》</span>
+                </div>
+
+                <blockquote id="f-quote" class="fortune-quote">
+                  水善利万物而不争，处众人之所恶，故几于道。
+                </blockquote>
+
+                <div class="fortune-decode">
+                  <h4>当代解签</h4>
+                  <p id="f-message"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部原生翻页导航栏 + 丝滑墨线进度条 -->
+  <footer class="deck-footer" data-no-advance="true">
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <div class="footer-bar">
+      <div class="footer-left">
+        <span id="slide-counter" class="slide-counter">01 / 10</span>
+        <span id="slide-label" class="slide-label">卷首 · 序幕</span>
+      </div>
+
+      <!-- 快捷页码圆点 -->
+      <nav id="slide-dots" class="slide-dots" aria-label="页面导航"></nav>
+
+      <div class="footer-right">
+        <button id="prev-btn" class="nav-arrow" type="button" title="上一页 (←)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="next-btn" class="nav-arrow primary-arrow" type="button" title="下一步 / 下一页 (→ 或 空格)">
+          <span id="next-btn-text">展开动画</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
