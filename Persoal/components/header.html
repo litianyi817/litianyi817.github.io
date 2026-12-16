@@ -1,14 +1,15 @@
 <nav class="site-nav">
   <div class="nav-inner">
-    <a href="/Persoal/" class="nav-brand">Litianyi</a>
+    <a href="/Persoal/" class="nav-brand">
+      <span class="nav-brand-mark" aria-hidden="true"></span>
+      <span>Litianyi</span>
+    </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/Persoal/blog/">Blog</a></li>
-      <li><a href="/Persoal/notes/">Notes</a></li>
       <li><a href="/Persoal/travel/">Travel</a></li>
-      <li><a href="/Persoal/plan/">Plan</a></li>
-      <li><a href="/Persoal/personal/">Personal</a></li>
+      <li><a href="/daodejing-energy-station/">道法自然 ↗</a></li>
       <li class="nav-settings">
-        <button id="aiToggle" class="nav-settings-btn">AI</button>
+        <button id="aiToggle" class="nav-settings-btn" type="button">AI</button>
         <div class="settings-panel ai-panel" id="aiPanel">
           <div class="ai-links">
             <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="ai-link">Gemini</a>
@@ -22,51 +23,51 @@
       </li>
       <li><a href="#about" class="about-nav-link">About</a></li>
       <li class="nav-settings">
-        <button id="settingsToggle" class="nav-settings-btn">Settings</button>
+        <button id="settingsToggle" class="nav-settings-btn" type="button">Settings</button>
         <div class="settings-panel" id="settingsPanel">
           <div class="settings-group">
             <span class="settings-label">Theme</span>
             <div class="settings-options" data-key="theme">
-              <button class="settings-option active" data-value="dark">Dark</button>
-              <button class="settings-option" data-value="light">Light</button>
+              <button class="settings-option active" data-value="dark" type="button">Dark</button>
+              <button class="settings-option" data-value="light" type="button">Light</button>
             </div>
           </div>
           <div class="settings-group">
             <span class="settings-label">Font</span>
             <div class="settings-options" data-key="font">
-              <button class="settings-option active" data-value="maple">MapleMono</button>
-              <button class="settings-option" data-value="sans">Sans</button>
-              <button class="settings-option" data-value="serif">Serif</button>
-              <button class="settings-option" data-value="deng">等线</button>
-              <button class="settings-option" data-value="fang">仿宋</button>
-              <button class="settings-option" data-value="hei">黑体</button>
-              <button class="settings-option" data-value="kai">楷体</button>
-              <button class="settings-option" data-value="fira">Fira Code</button>
+              <button class="settings-option active" data-value="maple" type="button">MapleMono</button>
+              <button class="settings-option" data-value="sans" type="button">Sans</button>
+              <button class="settings-option" data-value="serif" type="button">Serif</button>
+              <button class="settings-option" data-value="deng" type="button">等线</button>
+              <button class="settings-option" data-value="fang" type="button">仿宋</button>
+              <button class="settings-option" data-value="hei" type="button">黑体</button>
+              <button class="settings-option" data-value="kai" type="button">楷体</button>
+              <button class="settings-option" data-value="fira" type="button">Fira Code</button>
             </div>
           </div>
           <div class="settings-group">
             <span class="settings-label">Font Size</span>
             <div class="settings-options" data-key="fsize">
-              <button class="settings-option" data-value="s">S</button>
-              <button class="settings-option active" data-value="m">M</button>
-              <button class="settings-option" data-value="l">L</button>
+              <button class="settings-option" data-value="s" type="button">S</button>
+              <button class="settings-option active" data-value="m" type="button">M</button>
+              <button class="settings-option" data-value="l" type="button">L</button>
             </div>
           </div>
           <div class="settings-group">
             <span class="settings-label">Width</span>
             <div class="settings-options" data-key="width">
-              <button class="settings-option active" data-value="std">Standard</button>
-              <button class="settings-option" data-value="wide">Wide</button>
+              <button class="settings-option active" data-value="std" type="button">Standard</button>
+              <button class="settings-option" data-value="wide" type="button">Wide</button>
             </div>
           </div>
         </div>
       </li>
     </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="4" y1="6" x2="20" y2="6"></line>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
         <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="18" x2="20" y2="18"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
       </svg>
     </button>
   </div>

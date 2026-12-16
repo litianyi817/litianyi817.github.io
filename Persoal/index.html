@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Litianyi - Personal site, blog, projects, and notes on technology and more.">
+  <meta name="description" content="Litianyi — 个人博客、旅行记录与独立网页作品。">
   <title>Litianyi</title>
-  <link rel="preload" href="/Persoal/assets/bg.png" as="image">
-  <link rel="stylesheet" href="/Persoal/style.css?v=48">
+  <link rel="stylesheet" href="/Persoal/style.css?v=49">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>L</text></svg>">
 </head>
 <body>
@@ -14,110 +13,135 @@
   <div id="header"></div>
 
   <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="hero-glow" id="heroGlow"></div>
-      <div class="hero-content">
-        <p class="greeting" id="timeGreeting"></p>
-        <h1>Welcome Back</h1>
-        <p class="subtitle">探索技术 · 记录思考 · 构建作品</p>
-        <div class="hero-links">
-          <a href="/Persoal/blog/" class="btn-primary">阅读博客</a>
-          <a href="#explore" class="btn-ghost">精选板块</a>
-          <button class="btn-ghost" id="aboutTrigger">了解更多</button>
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero-editorial" id="home">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span id="timeGreeting">Welcome Back</span>
+          </div>
+          <h1 class="hero-title">探索技术，<br>记录<span>旅途</span>与思考。</h1>
+          <p class="hero-lead">你好，我是 Litianyi。这里是我的极简数字档案——收录技术文章、走过的行程路线，以及独立构建的静态网页作品。</p>
+          <div class="hero-actions">
+            <a href="/Persoal/blog/" class="btn-primary">阅读博客 →</a>
+            <a href="/Persoal/travel/" class="btn-ghost">查看旅行记录</a>
+            <button class="btn-ghost" id="aboutTrigger" type="button">关于我</button>
+          </div>
         </div>
-      </div>
-      <div class="scroll-indicator">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+
+        <aside class="hero-index-card">
+          <div class="index-card-head">
+            <span>Site Directory</span>
+            <span>2026</span>
+          </div>
+          <div class="index-stats">
+            <div class="index-stat">
+              <strong id="statPosts">—</strong>
+              <span>博客文章</span>
+            </div>
+            <div class="index-stat">
+              <strong id="statTravels">—</strong>
+              <span>旅行足迹</span>
+            </div>
+            <div class="index-stat">
+              <strong>1</strong>
+              <span>独立展卷</span>
+            </div>
+          </div>
+          <a class="index-feature-link" href="/daodejing-energy-station/">
+            <div>
+              <small>Featured Project</small>
+              <strong>道法自然 · 能量平衡站</strong>
+            </div>
+            <span class="index-feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </section>
 
-    <!-- Explore & Projects -->
-    <section class="section" id="explore">
-      <div class="container-wide">
-        <p class="section-label stagger-item" data-delay="0">Explore</p>
-        <h2 class="section-title stagger-item" data-delay="60">精选项目与板块</h2>
-        <div class="explore-grid">
-          <a class="explore-card explore-card-featured stagger-item" data-delay="80" href="/daodejing-energy-station/">
-            <div class="explore-card-top">
-              <span class="explore-tag explore-tag-accent">Featured Project</span>
-              <span class="explore-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>道法自然 · 能量平衡站</h3>
-            <p>《道德经》互动展卷网页——以水墨 Canvas 粒子、宣纸肌理与全屏演播体验，呈现东方哲学与当代能量平衡。</p>
-            <span class="explore-meta">/daodejing-energy-station/</span>
-          </a>
-
-          <a class="explore-card stagger-item" data-delay="140" href="/Persoal/plan/">
-            <div class="explore-card-top">
-              <span class="explore-tag">Plan</span>
-              <span class="explore-arrow" aria-hidden="true">→</span>
-            </div>
-            <h3>旅行规划地图</h3>
-            <p>交互式 SVG 航线与高铁路线图，支持按国家筛选城市、缩放查看真实航班与票价详情。</p>
-          </a>
-
-          <a class="explore-card stagger-item" data-delay="200" href="/Persoal/travel/">
-            <div class="explore-card-top">
-              <span class="explore-tag">Travel</span>
-              <span class="explore-arrow" aria-hidden="true">→</span>
-            </div>
-            <h3>旅行与访学记录</h3>
-            <p>记录新加坡 NTU 跨学科人工智能访学以及各地旅途中的见闻与思考。</p>
-          </a>
-
-          <a class="explore-card stagger-item" data-delay="260" href="/Persoal/notes/">
-            <div class="explore-card-top">
-              <span class="explore-tag">Notes</span>
-              <span class="explore-arrow" aria-hidden="true">→</span>
-            </div>
-            <h3>轻量技术笔记</h3>
-            <p>随手整理的开发片段、问题排查备忘与日常灵感记录。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Blog Preview -->
+    <!-- 01 / Writing -->
     <section class="section" id="blog-preview">
       <div class="container-wide">
-        <p class="section-label stagger-item" data-delay="0">Writing</p>
-        <h2 class="section-title stagger-item" data-delay="60">最新文章</h2>
+        <div class="section-head">
+          <div>
+            <p class="section-label stagger-item" data-delay="0">01 / Writing</p>
+            <h2 class="section-title stagger-item" data-delay="50">最新文章</h2>
+          </div>
+          <a href="/Persoal/blog/" class="section-more">全部文章 →</a>
+        </div>
         <div class="blog-grid" id="blogPreview"></div>
-        <a href="/Persoal/blog/" class="view-all">
-          查看全部文章
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </section>
+
+    <!-- 02 / Travel -->
+    <section class="section" id="travel-preview">
+      <div class="container-wide">
+        <div class="section-head">
+          <div>
+            <p class="section-label stagger-item" data-delay="0">02 / Travel</p>
+            <h2 class="section-title stagger-item" data-delay="50">旅行记录</h2>
+          </div>
+          <a href="/Persoal/travel/" class="section-more">全部行程 →</a>
+        </div>
+        <div class="travel-grid" id="travelPreview"></div>
+      </div>
+    </section>
+
+    <!-- 03 / Projects -->
+    <section class="section" id="projects">
+      <div class="container-wide">
+        <div class="section-head">
+          <div>
+            <p class="section-label stagger-item" data-delay="0">03 / Projects</p>
+            <h2 class="section-title stagger-item" data-delay="50">独立作品</h2>
+          </div>
+        </div>
+        <a class="project-showcase fade-in" href="/daodejing-energy-station/">
+          <div>
+            <span class="project-tag">Static Web Experience · 2026</span>
+            <h3>道法自然 · 能量平衡站</h3>
+            <p>以《道德经》经典智慧观照当代青年的精神内耗与自然能量平衡。纯原生 HTML/CSS/JS 构建的水墨 Canvas 粒子与古风全屏互动展卷。</p>
+          </div>
+          <div class="project-showcase-side">
+            <span class="project-path">/daodejing-energy-station/</span>
+            <span class="btn-primary">打开展卷 ↗</span>
+          </div>
         </a>
       </div>
     </section>
 
-    <!-- About -->
+    <!-- 04 / About -->
     <section class="section" id="about">
       <div class="container-wide">
-        <p class="section-label stagger-item" data-delay="0">About</p>
-        <h2 class="section-title stagger-item" data-delay="60">关于我</h2>
+        <div class="section-head">
+          <div>
+            <p class="section-label stagger-item" data-delay="0">04 / About</p>
+            <h2 class="section-title stagger-item" data-delay="50">关于我</h2>
+          </div>
+        </div>
         <div class="about-grid fade-in">
           <div class="about-card">
-            <p>你好，我是 <strong>Litianyi</strong>，一名对计算机技术充满热情的开发者。</p>
-            <p>这里是我记录技术探索、AI 工程实践和日常思考的空间。我相信写作是整理思绪最好的方式，也希望通过公开构建与更多志同道合的朋友交流。</p>
-            <p>欢迎通过邮件交流想法或建议：<a href="mailto:lty2375141447@gmail.com">lty2375141447@gmail.com</a></p>
+            <p>你好，我是 <strong>Litianyi</strong>，一名对计算机技术与 AI 工程实践充满热情的开发者。</p>
+            <p>我相信清晰的写作和克制的设计是最好的思考方式。这个站点去除了冗余模块，只保留真正值得长期维护的文字、旅途与作品。</p>
+            <p>欢迎通过邮件交流想法：<a href="mailto:lty2375141447@gmail.com">lty2375141447@gmail.com</a></p>
           </div>
           <div class="about-meta-card">
-            <div class="about-meta-block">
-              <span class="about-meta-label">关注方向</span>
+            <div>
+              <span class="about-meta-label">Focus</span>
               <div class="focus-tags">
                 <span class="focus-tag">Web 前端</span>
                 <span class="focus-tag">AI 协作开发</span>
-                <span class="focus-tag">静态站点架构</span>
-                <span class="focus-tag">效率工具流</span>
+                <span class="focus-tag">极简静态架构</span>
+                <span class="focus-tag">技术写作</span>
               </div>
             </div>
-            <div class="about-meta-block">
-              <span class="about-meta-label">快捷入口</span>
+            <div>
+              <span class="about-meta-label">Links</span>
               <div class="about-quick-links">
                 <a href="https://github.com/litianyi817" target="_blank" rel="noopener">GitHub ↗</a>
-                <a href="/Persoal/blog/">全部博客 →</a>
-                <a href="/Persoal/personal/">Personal →</a>
+                <a href="/Persoal/blog/">Blog →</a>
+                <a href="/Persoal/travel/">Travel →</a>
               </div>
             </div>
           </div>
@@ -128,6 +152,6 @@
 
   <div id="footer"></div>
 
-  <script src="/Persoal/script.js?v=48"></script>
+  <script src="/Persoal/script.js?v=49"></script>
 </body>
 </html>

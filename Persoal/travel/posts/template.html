@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="旅行记录摘要">
+  <title>旅行标题 - Litianyi</title>
+  <link rel="stylesheet" href="/Persoal/style.css?v=49">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>L</text></svg>">
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <main>
+    <!-- 将 data-travel-slug 替换为 travels.json 中对应的 slug 即可自动渲染标题、标签、去程、回程与足迹 -->
+    <article class="post travel-post" data-travel-slug="YOUR-TRAVEL-SLUG">
+      <a href="/Persoal/travel/" class="post-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回旅行记录
+      </a>
+
+      <header class="post-header" id="travelHeader">
+        <time>YYYY.MM.DD — YYYY.MM.DD</time>
+        <h1>旅行标题</h1>
+      </header>
+
+      <div id="travelSheet"></div>
+
+      <div class="post-body">
+        <h2>旅行概述</h2>
+        <p>在这里写下本次行程的整体印象与核心故事。</p>
+
+        <h2>行程见闻</h2>
+        <p>在这里记录沿途城市与风景。</p>
+
+        <h2>后记</h2>
+        <p>在这里写下旅途结束后的回味与总结。</p>
+      </div>
+
+      <div class="post-actions">
+        <button class="post-action" data-action="like" data-slug="YOUR-TRAVEL-SLUG" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="post-action-count">0</span>
+        </button>
+        <button class="post-action" data-action="fav" data-slug="YOUR-TRAVEL-SLUG" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          收藏
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="/Persoal/script.js?v=49"></script>
+  <script src="/Persoal/travel/travel-post.js?v=49"></script>
+</body>
+</html>

@@ -1,17 +1,26 @@
 (function () {
-  // ── Load components ──
+  // ── Load shared header & footer ──
   const headerEl = document.getElementById("header");
   const footerEl = document.getElementById("footer");
 
-  if (headerEl) fetch("/Persoal/components/header.html?v=48").then(r => r.text()).then(h => headerEl.innerHTML = h);
-  if (footerEl) fetch("/Persoal/components/footer.html?v=48").then(r => r.text()).then(function (h) {
-    footerEl.innerHTML = h;
-    observeStaggerItems();
-  });
+  if (headerEl) {
+    fetch("/Persoal/components/header.html?v=49")
+      .then(function (r) { return r.text(); })
+      .then(function (h) { headerEl.innerHTML = h; });
+  }
 
-  // ── Navigation scroll effect ──
+  if (footerEl) {
+    fetch("/Persoal/components/footer.html?v=49")
+      .then(function (r) { return r.text(); })
+      .then(function (h) {
+        footerEl.innerHTML = h;
+        observeStaggerItems();
+      });
+  }
+
+  // ── Navigation initialization ──
   let navEl;
-  const obs = new MutationObserver(() => {
+  const obs = new MutationObserver(function () {
     navEl = document.querySelector(".site-nav");
     if (navEl) {
       obs.disconnect();
@@ -21,14 +30,16 @@
   obs.observe(document.body, { childList: true, subtree: true });
 
   function initNav() {
-    var lastScrollY = 0, tickingNav = false;
+    var lastScrollY = 0;
+    var tickingNav = false;
+
     window.addEventListener("scroll", function () {
       if (!tickingNav) {
         requestAnimationFrame(function () {
           var currentY = window.scrollY;
-          if (currentY > 80) {
-            navEl.classList.toggle("scrolled", currentY > 20);
-            navEl.classList.toggle("nav-hidden", currentY > lastScrollY && currentY > 120);
+          if (currentY > 70) {
+            navEl.classList.add("scrolled");
+            navEl.classList.toggle("nav-hidden", currentY > lastScrollY && currentY > 140);
           } else {
             navEl.classList.remove("nav-hidden");
             navEl.classList.remove("scrolled");
@@ -40,50 +51,48 @@
       }
     });
 
-    const toggle = document.getElementById("navToggle");
-    const links = document.getElementById("navLinks");
+    var toggle = document.getElementById("navToggle");
+    var links = document.getElementById("navLinks");
     if (toggle && links) {
-      toggle.addEventListener("click", () => links.classList.toggle("open"));
-      document.addEventListener("click", e => {
+      toggle.addEventListener("click", function () { links.classList.toggle("open"); });
+      document.addEventListener("click", function (e) {
         if (!toggle.contains(e.target) && !links.contains(e.target)) links.classList.remove("open");
       });
     }
 
-    // ── AI dropdown ──
-    const aiToggle = document.getElementById("aiToggle");
-    const aiPanel = document.getElementById("aiPanel");
+    // AI dropdown
+    var aiToggle = document.getElementById("aiToggle");
+    var aiPanel = document.getElementById("aiPanel");
+    var settingsToggle = document.getElementById("settingsToggle");
+    var settingsPanel = document.getElementById("settingsPanel");
+
     if (aiToggle && aiPanel) {
-      aiToggle.addEventListener("click", e => {
+      aiToggle.addEventListener("click", function (e) {
         e.stopPropagation();
         aiPanel.classList.toggle("open");
         if (settingsPanel) settingsPanel.classList.remove("open");
       });
-      document.addEventListener("click", e => {
-        if (!aiPanel.contains(e.target) && e.target !== aiToggle) {
-          aiPanel.classList.remove("open");
-        }
+      document.addEventListener("click", function (e) {
+        if (!aiPanel.contains(e.target) && e.target !== aiToggle) aiPanel.classList.remove("open");
       });
     }
 
-    // ── Settings panel ──
-    const settingsToggle = document.getElementById("settingsToggle");
-    const settingsPanel = document.getElementById("settingsPanel");
+    // Settings panel
     if (settingsToggle && settingsPanel) {
-      settingsToggle.addEventListener("click", e => {
+      settingsToggle.addEventListener("click", function (e) {
         e.stopPropagation();
         settingsPanel.classList.toggle("open");
+        if (aiPanel) aiPanel.classList.remove("open");
       });
-      document.addEventListener("click", e => {
-        if (!settingsPanel.contains(e.target) && e.target !== settingsToggle) {
-          settingsPanel.classList.remove("open");
-        }
+      document.addEventListener("click", function (e) {
+        if (!settingsPanel.contains(e.target) && e.target !== settingsToggle) settingsPanel.classList.remove("open");
       });
-      settingsPanel.querySelectorAll(".settings-option").forEach(btn => {
+      settingsPanel.querySelectorAll(".settings-option").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const group = this.parentElement;
-          const key = group.dataset.key;
-          const val = this.dataset.value;
-          group.querySelectorAll(".settings-option").forEach(b => b.classList.remove("active"));
+          var group = this.parentElement;
+          var key = group.dataset.key;
+          var val = this.dataset.value;
+          group.querySelectorAll(".settings-option").forEach(function (b) { b.classList.remove("active"); });
           this.classList.add("active");
           applySetting(key, val);
         });
@@ -91,7 +100,7 @@
       syncSettingsUI();
     }
 
-    // ── Highlight active nav link ──
+    // Highlight active nav link
     var path = window.location.pathname;
     navEl.querySelectorAll(".nav-links a[href]").forEach(function (a) {
       var href = a.getAttribute("href");
@@ -102,7 +111,6 @@
   }
 
   // ── Settings engine ──
-
   function applySetting(key, val) {
     document.documentElement.setAttribute("data-" + key, val);
     try { localStorage.setItem("site_" + key, val); } catch (_) {}
@@ -128,45 +136,40 @@
     ["theme", "font", "fsize", "width"].forEach(function (key) {
       var saved;
       try { saved = localStorage.getItem("site_" + key); } catch (_) {}
-      if (saved) {
-        document.documentElement.setAttribute("data-" + key, saved);
-      }
+      if (saved) document.documentElement.setAttribute("data-" + key, saved);
     });
     syncSettingsUI();
   })();
 
   // ── Time-based greeting ──
-
   (function setGreeting() {
     var el = document.getElementById("timeGreeting");
     if (!el) return;
     var h = new Date().getHours();
     var msg;
-    if (h < 6)       msg = "夜深了，请注意休息  🌙";
-    else if (h < 9)  msg = "早上好，新的一天  ☀️";
-    else if (h < 12) msg = "上午好，精力充沛地开始吧";
-    else if (h < 14) msg = "中午好，别忘了休息一下";
-    else if (h < 18) msg = "下午好，喝杯茶继续前进  🍵";
-    else if (h < 22) msg = "晚上好，放松一下，享受属于自己的时间  🌆";
-    else             msg = "夜深了，请注意休息  🌙";
+    if (h < 6)       msg = "夜深了，请注意休息";
+    else if (h < 9)  msg = "早上好，新的一天";
+    else if (h < 12) msg = "上午好，专注当下";
+    else if (h < 14) msg = "中午好，记得小憩片刻";
+    else if (h < 18) msg = "下午好，喝杯茶继续前进";
+    else if (h < 22) msg = "晚上好，享受属于自己的时间";
+    else             msg = "夜深了，请注意休息";
     el.textContent = msg;
   })();
 
   // ── About modal ──
-
-  var aboutModal;
   (function createAboutModal() {
-    aboutModal = document.createElement("div");
+    var aboutModal = document.createElement("div");
     aboutModal.className = "modal-overlay";
     aboutModal.id = "aboutModal";
     aboutModal.innerHTML =
       '<div class="modal">' +
-        '<button class="modal-close" id="aboutModalClose">&times;</button>' +
+        '<button class="modal-close" id="aboutModalClose" type="button" aria-label="Close">&times;</button>' +
         '<p class="section-label">About</p>' +
         '<h2 class="section-title">关于我</h2>' +
         '<div class="about-text">' +
-          '<p>你好，我是 Litianyi。一名对计算机技术充满热情的开发者。</p>' +
-          '<p>这里是我记录技术探索、项目实践和日常思考的空间。我相信写作是整理思绪最好的方式，也希望通过博客与更多志同道合的朋友交流。</p>' +
+          '<p>你好，我是 Litianyi，一名对计算机技术与 AI 工程实践充满热情的开发者。</p>' +
+          '<p>这里记录我的技术思考、旅途见闻与独立网页作品。欢迎交流想法或建议。</p>' +
           '<ul class="contact-list">' +
             '<li><span class="contact-label">Phone</span>18688107446</li>' +
             '<li><span class="contact-label">QQ Mail</span>2375141447@qq.com</li>' +
@@ -181,7 +184,6 @@
     aboutModal.addEventListener("click", function (e) { if (e.target === aboutModal) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-    // Hook About nav links and hero button
     document.addEventListener("click", function (e) {
       var t = e.target.closest(".about-nav-link, #aboutTrigger");
       if (t) {
@@ -192,7 +194,6 @@
   })();
 
   // ── Like & Favorite ──
-
   (function postActions() {
     var btns = document.querySelectorAll(".post-action");
     if (!btns.length) return;
@@ -201,13 +202,12 @@
       var action = btn.dataset.action;
       var countEl = btn.querySelector(".post-action-count");
 
-      // Restore state
       if (action === "like") {
         var liked;
         try { liked = localStorage.getItem("liked_" + slug); } catch (_) {}
         if (liked) btn.classList.add("liked");
         var count;
-        try { count = parseInt(localStorage.getItem("likes_" + slug)) || 0; } catch (_) { count = 0; }
+        try { count = parseInt(localStorage.getItem("likes_" + slug), 10) || 0; } catch (_) { count = 0; }
         if (countEl) countEl.textContent = count || "";
       }
       if (action === "fav") {
@@ -218,49 +218,28 @@
 
       btn.addEventListener("click", function () {
         if (action === "like") {
-          var liked = btn.classList.toggle("liked");
-          try { localStorage.setItem("liked_" + slug, liked ? "1" : ""); } catch (_) {}
-          var count;
-          try { count = (parseInt(localStorage.getItem("likes_" + slug)) || 0) + (liked ? 1 : -1); } catch (_) { count = 0; }
-          if (count < 0) count = 0;
-          try { localStorage.setItem("likes_" + slug, count); } catch (_) {}
-          if (countEl) countEl.textContent = count || "";
+          var isLiked = btn.classList.toggle("liked");
+          try { localStorage.setItem("liked_" + slug, isLiked ? "1" : ""); } catch (_) {}
+          var nextCount;
+          try { nextCount = (parseInt(localStorage.getItem("likes_" + slug), 10) || 0) + (isLiked ? 1 : -1); } catch (_) { nextCount = 0; }
+          if (nextCount < 0) nextCount = 0;
+          try { localStorage.setItem("likes_" + slug, nextCount); } catch (_) {}
+          if (countEl) countEl.textContent = nextCount || "";
         }
         if (action === "fav") {
-          var faved = btn.classList.toggle("favorited");
-          try { localStorage.setItem("faved_" + slug, faved ? "1" : ""); } catch (_) {}
+          var isFaved = btn.classList.toggle("favorited");
+          try { localStorage.setItem("faved_" + slug, isFaved ? "1" : ""); } catch (_) {}
         }
       });
     });
   })();
 
-  // ── Hero mouse glow ──
-  (function heroGlow() {
-    var glow = document.getElementById("heroGlow");
-    if (!glow) return;
-    var hero = glow.parentElement;
-    var ticking = false;
-    hero.addEventListener("mousemove", function (e) {
-      if (!ticking) {
-        requestAnimationFrame(function () {
-          var r = hero.getBoundingClientRect();
-          glow.style.setProperty("--gx", ((e.clientX - r.left) / r.width * 100) + "%");
-          glow.style.setProperty("--gy", ((e.clientY - r.top) / r.height * 100) + "%");
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-    hero.addEventListener("mouseenter", function () { glow.classList.add("active"); });
-    hero.addEventListener("mouseleave", function () { glow.classList.remove("active"); });
-  })();
-
-  // ── Fade-in + stagger animations ──
+  // ── Reveal observers ──
   var fadeObserver = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("visible"); });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
   );
   document.querySelectorAll(".fade-in").forEach(function (el) { fadeObserver.observe(el); });
 
@@ -268,12 +247,12 @@
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          var delay = parseInt(entry.target.dataset.delay) || 0;
+          var delay = parseInt(entry.target.dataset.delay, 10) || 0;
           setTimeout(function () { entry.target.classList.add("visible"); }, delay);
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
   );
 
   function observeStaggerItems() {
@@ -284,144 +263,133 @@
   }
   observeStaggerItems();
 
-  // ── Card hover effect ──
-  function bindCardHover() {
-    document.querySelectorAll(".blog-card, .explore-card").forEach(card => {
-      if (card.dataset.hoverBound) return;
-      card.dataset.hoverBound = "1";
-      card.addEventListener("mousemove", e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-  }
-  bindCardHover();
+  // ── Travel card template builder (shared by Homepage & /travel/) ──
+  function renderTravelCard(t, index) {
+    var outText = t.outbound ? (t.outbound.from + " → " + t.outbound.to) : "待补充";
+    var inText = t.inbound ? (t.inbound.from + " → " + t.inbound.to) : "待补充";
+    var stopsHtml = (t.stops || []).map(function (s) {
+      return '<span class="travel-stop-chip">' + s + '</span>';
+    }).join("");
 
-  // ── Blog preview on home page ──
-  const previewEl = document.getElementById("blogPreview");
-  if (previewEl) {
+    return (
+      '<a class="travel-card stagger-item" data-delay="' + (index * 80) + '" href="' + t.url + '">' +
+        '<div class="travel-card-top">' +
+          '<span class="travel-loc-badge">' + (t.flag ? t.flag + ' ' : '') + t.location + '</span>' +
+          '<span class="travel-card-date">' + t.date + '</span>' +
+        '</div>' +
+        '<h3>' + t.title + '</h3>' +
+        '<div class="travel-route-mini">' +
+          '<div class="travel-route-row"><span class="travel-route-pill out">去程</span><span>' + outText + '</span></div>' +
+          '<div class="travel-route-row"><span class="travel-route-pill in">回程</span><span>' + inText + '</span></div>' +
+        '</div>' +
+        '<p class="travel-card-summary">' + t.summary + '</p>' +
+        (stopsHtml ? '<div class="travel-card-stops">' + stopsHtml + '</div>' : '') +
+      '</a>'
+    );
+  }
+
+  // ── Blog preview on homepage + stats ──
+  var previewEl = document.getElementById("blogPreview");
+  var statPostsEl = document.getElementById("statPosts");
+  if (previewEl || statPostsEl) {
     fetch("/Persoal/blog/posts.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(posts => {
-        const recent = posts.slice(0, 3);
-        previewEl.innerHTML = recent
-          .map(function (p, i) { return `
-            <a class="blog-card stagger-item" href="${p.url}" data-delay="${i * 120}">
-              <div class="blog-card-date">${p.date + (p.time ? " " + p.time : "")}</div>
-              <h3>${p.title}</h3>
-              <p>${p.summary}</p>
-            </a>`; })
-          .join("");
-        bindCardHover();
-        observeStaggerItems();
+      .then(function (r) { return r.json(); })
+      .then(function (posts) {
+        if (statPostsEl) statPostsEl.textContent = posts.length;
+        if (previewEl) {
+          var recent = posts.slice(0, 3);
+          previewEl.innerHTML = recent.map(function (p, i) {
+            return (
+              '<a class="blog-card stagger-item" href="' + p.url + '" data-delay="' + (i * 90) + '">' +
+                '<div class="blog-card-date">' + p.date + (p.time ? " · " + p.time : "") + '</div>' +
+                '<h3>' + p.title + '</h3>' +
+                '<p>' + p.summary + '</p>' +
+                '<span class="blog-card-more">阅读全文 →</span>' +
+              '</a>'
+            );
+          }).join("");
+          observeStaggerItems();
+        }
       })
-      .catch(() => {
-        previewEl.innerHTML = '<p class="empty-state">还没有文章，敬请期待。</p>';
+      .catch(function () {
+        if (previewEl) previewEl.innerHTML = '<p class="empty-state">还没有文章，敬请期待。</p>';
+      });
+  }
+
+  // ── Travel preview on homepage + stats ──
+  var travelPreviewEl = document.getElementById("travelPreview");
+  var statTravelsEl = document.getElementById("statTravels");
+  if (travelPreviewEl || statTravelsEl) {
+    fetch("/Persoal/travel/travels.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (travels) {
+        if (statTravelsEl) statTravelsEl.textContent = travels.length;
+        if (travelPreviewEl) {
+          travelPreviewEl.innerHTML = travels.slice(0, 3).map(renderTravelCard).join("");
+          observeStaggerItems();
+        }
+      })
+      .catch(function () {
+        if (travelPreviewEl) travelPreviewEl.innerHTML = '<p class="empty-state">还没有旅行记录，敬请期待。</p>';
       });
   }
 
   // ── Blog list page ──
-  const blogListEl = document.getElementById("blogList");
+  var blogListEl = document.getElementById("blogList");
   if (blogListEl) {
     fetch("/Persoal/blog/posts.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(posts => {
+      .then(function (r) { return r.json(); })
+      .then(function (posts) {
         if (!posts.length) {
           blogListEl.innerHTML = '<p class="empty-state">还没有文章，敬请期待。</p>';
           return;
         }
-        const groups = {};
-        posts.forEach(p => {
-          const y = p.date.slice(0, 4);
-          if (!groups[y]) groups[y] = [];
-          groups[y].push(p);
-        });
-        var flat = [];
-        Object.entries(groups).sort(function (a, b) { return b[0] - a[0]; }).forEach(function (entry) {
-          entry[1].forEach(function (p) { flat.push(p); });
-        });
-        var recent = flat.length > 0 ? flat[0] : null;
-        var rest = flat.slice(1);
+        var lead = posts[0];
+        var rest = posts.slice(1);
         var h = '';
-        if (recent) {
+        if (lead) {
           h += '<div class="blog-featured stagger-item" data-delay="0">' +
-            '<a class="blog-featured-card" href="/Persoal/blog/posts/' + recent.slug + '.html">' +
-            '<div class="blog-featured-date">' + recent.date + (recent.time ? " " + recent.time : "") + '</div>' +
-            '<h2>' + recent.title + '</h2>' +
-            '<p>' + recent.summary + '</p>' +
-            '<span class="blog-featured-cta">阅读全文 →</span>' +
+            '<a class="blog-featured-card" href="' + lead.url + '">' +
+              '<div class="blog-featured-date">' + lead.date + (lead.time ? " · " + lead.time : "") + ' · LATEST</div>' +
+              '<h2>' + lead.title + '</h2>' +
+              '<p>' + lead.summary + '</p>' +
+              '<span class="blog-featured-cta">阅读全文 →</span>' +
             '</a></div>';
         }
         if (rest.length > 0) {
-          h += '<div class="blog-grid" style="max-width:var(--content-width);margin:0 auto">';
+          h += '<div class="blog-grid">';
           rest.forEach(function (p, i) {
-            h += '<a class="blog-card stagger-item" data-delay="' + (i * 100) + '" href="/Persoal/blog/posts/' + p.slug + '.html">' +
-              '<div class="blog-card-date">' + p.date + (p.time ? " " + p.time : "") + '</div>' +
+            h += '<a class="blog-card stagger-item" data-delay="' + (i * 80) + '" href="' + p.url + '">' +
+              '<div class="blog-card-date">' + p.date + (p.time ? " · " + p.time : "") + '</div>' +
               '<h3>' + p.title + '</h3>' +
               '<p>' + p.summary + '</p>' +
+              '<span class="blog-card-more">阅读全文 →</span>' +
             '</a>';
           });
           h += '</div>';
         }
-        blogListEl.innerHTML = h || '<p class="empty-state">还没有文章，敬请期待。</p>';
-        bindCardHover();
+        blogListEl.innerHTML = h;
         observeStaggerItems();
       })
-      .catch(() => {
+      .catch(function () {
         blogListEl.innerHTML = '<p class="empty-state">加载失败，请稍后重试。</p>';
       });
   }
 
-  // ── Notes list page ──
-  const notesListEl = document.getElementById("notesList");
-  if (notesListEl) {
-    fetch("/Persoal/notes/notes.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(notes => {
-        if (!notes.length) {
-          notesListEl.innerHTML = '<p class="empty-state">还没有笔记，敬请期待。</p>';
-          return;
-        }
-        notesListEl.innerHTML = notes
-          .map(function (n, i) {
-            return '<a class="note-item stagger-item" data-delay="' + (i * 80) + '" href="' + n.url + '">' +
-              '<time>' + n.date + '</time>' +
-              (n.tag ? '<span class="note-item-tag">' + n.tag + '</span>' : "") +
-              '<div class="note-item-title">' + n.title + '</div>' +
-            '</a>';
-          })
-          .join("");
-        observeStaggerItems();
-      })
-      .catch(() => {
-        notesListEl.innerHTML = '<p class="empty-state">加载失败，请稍后重试。</p>';
-      });
-  }
-
   // ── Travel list page ──
-  const travelListEl = document.getElementById("travelList");
+  var travelListEl = document.getElementById("travelList");
   if (travelListEl) {
     fetch("/Persoal/travel/travels.json?v=" + Date.now())
-      .then(r => r.json())
-      .then(travels => {
+      .then(function (r) { return r.json(); })
+      .then(function (travels) {
         if (!travels.length) {
           travelListEl.innerHTML = '<p class="empty-state">还没有旅行记录，敬请期待。</p>';
           return;
         }
-        travelListEl.innerHTML = travels
-          .map(function (t, i) {
-            return '<a class="travel-item stagger-item" data-delay="' + (i * 80) + '" href="' + t.url + '">' +
-              '<time>' + t.date + '</time>' +
-              (t.location ? '<span class="travel-item-loc">' + t.location + '</span>' : "") +
-              '<div class="travel-item-title">' + t.title + '</div>' +
-              '<div class="travel-item-excerpt">' + t.summary + '</div>' +
-            '</a>';
-          })
-          .join("");
+        travelListEl.innerHTML = travels.map(renderTravelCard).join("");
         observeStaggerItems();
       })
-      .catch(() => {
+      .catch(function () {
         travelListEl.innerHTML = '<p class="empty-state">加载失败，请稍后重试。</p>';
       });
   }
