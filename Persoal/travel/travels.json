@@ -79,6 +79,33 @@
     "url": "/Persoal/travel/posts/kr-jp-2026.html"
   },
   {
+    "slug": "gansu-2026",
+    "title": "2026 盛夏 · 甘肃小环线之旅",
+    "date": "2026.07",
+    "duration": "河西环线",
+    "location": "中国 · 甘肃",
+    "subtitle": "Gansu, China",
+    "flag": "🇨🇳",
+    "tags": ["甘肃", "河西走廊", "兰州", "张掖", "敦煌"],
+    "summary": "七月从成都西站乘轨道交通北上，串联兰州、张掖、敦煌等河西走廊节点，领略西北苍茫与丝路遗韵。",
+    "outbound": {
+      "mode": "轨道交通",
+      "from": "成都西站",
+      "to": "兰州",
+      "carrier": "成都西站出发",
+      "note": "北上陇原，开启甘肃小环线"
+    },
+    "inbound": {
+      "mode": "轨道交通",
+      "from": "敦煌 / 兰州",
+      "to": "成都西站",
+      "carrier": "返回成都西站",
+      "note": "结束河西走廊行程，返程归蓉"
+    },
+    "stops": ["兰州", "张掖", "敦煌"],
+    "url": "/Persoal/travel/posts/gansu-2026.html"
+  },
+  {
     "slug": "ntu-ai-visit",
     "title": "新加坡 · NTU 跨学科人工智能访学",
     "date": "2025.01.27 — 2025.02.05",
