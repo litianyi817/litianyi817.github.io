@@ -4,13 +4,13 @@
   const footerEl = document.getElementById("footer");
 
   if (headerEl) {
-    fetch("/Persoal/components/header.html?v=55")
+    fetch("/Persoal/components/header.html?v=56")
       .then(function (r) { return r.text(); })
       .then(function (h) { headerEl.innerHTML = h; });
   }
 
   if (footerEl) {
-    fetch("/Persoal/components/footer.html?v=55")
+    fetch("/Persoal/components/footer.html?v=56")
       .then(function (r) { return r.text(); })
       .then(function (h) {
         footerEl.innerHTML = h;
@@ -299,6 +299,207 @@
     });
   }
   bindSpotlights();
+
+  // ── Isolated Flowing Light Ribbons & Luminous Particles Canvas ──
+  (function initFlowParticles() {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var canvas = document.createElement("canvas");
+      canvas.id = "ambientCanvas";
+      canvas.className = "ambient-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(canvas, document.body.firstChild);
+
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      var w = 0, h = 0, dpr = 1;
+      var particles = [];
+      var mouse = { x: -9999, y: -9999, active: false };
+      var rafId = null;
+      var t = 0;
+
+      function isLight() {
+        return document.documentElement.getAttribute("data-theme") === "light";
+      }
+
+      function getPalette() {
+        if (isLight()) {
+          return {
+            colors: [
+              [184, 93, 25],
+              [47, 125, 93],
+              [65, 105, 195]
+            ],
+            particleAlpha: 0.42,
+            lineAlpha: 0.12,
+            ribbonAlpha: 0.08
+          };
+        }
+        return {
+          colors: [
+            [232, 162, 101],
+            [104, 194, 158],
+            [136, 178, 255]
+          ],
+          particleAlpha: 0.72,
+          lineAlpha: 0.16,
+          ribbonAlpha: 0.11
+        };
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var targetCount = Math.max(36, Math.min(72, Math.floor((w * h) / 22000)));
+        while (particles.length < targetCount) {
+          particles.push(createParticle(true));
+        }
+        if (particles.length > targetCount) {
+          particles.length = targetCount;
+        }
+      }
+
+      function createParticle(randomPos) {
+        return {
+          x: randomPos ? Math.random() * w : -20,
+          y: Math.random() * h,
+          vx: 0.18 + Math.random() * 0.42,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: 1.1 + Math.random() * 2.1,
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.012 + Math.random() * 0.02,
+          colorIdx: Math.floor(Math.random() * 3)
+        };
+      }
+
+      function drawRibbons(pal) {
+        for (var r = 0; r < 3; r++) {
+          var c = pal.colors[r];
+          var baseY = h * (0.24 + r * 0.27);
+          var amp = 34 + r * 14;
+          var freq = 0.0022 + r * 0.0005;
+          var speed = t * (0.007 + r * 0.0025);
+
+          ctx.beginPath();
+          for (var x = -20; x <= w + 20; x += 28) {
+            var y = baseY +
+              Math.sin(x * freq + speed) * amp +
+              Math.cos(x * freq * 1.7 - speed * 0.8) * (amp * 0.45);
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          var grad = ctx.createLinearGradient(0, baseY - amp, w, baseY + amp);
+          grad.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+          grad.addColorStop(0.28, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + pal.ribbonAlpha + ")");
+          grad.addColorStop(0.72, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (pal.ribbonAlpha * 1.25) + ")");
+          grad.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.2 - r * 0.35;
+          ctx.stroke();
+        }
+      }
+
+      function frame() {
+        t += 1;
+        ctx.clearRect(0, 0, w, h);
+        var pal = getPalette();
+
+        drawRibbons(pal);
+
+        var linkDist = 128;
+        var mouseDist = 170;
+
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.phase += p.pulseSpeed;
+          p.x += p.vx;
+          p.y += p.vy + Math.sin(t * 0.008 + p.phase) * 0.14;
+
+          if (mouse.active) {
+            var dxm = mouse.x - p.x;
+            var dym = mouse.y - p.y;
+            var dm = Math.sqrt(dxm * dxm + dym * dym);
+            if (dm < mouseDist && dm > 1) {
+              var pull = (1 - dm / mouseDist) * 0.018;
+              p.x += dxm * pull;
+              p.y += dym * pull;
+            }
+          }
+
+          if (p.x > w + 30) { p.x = -20; p.y = Math.random() * h; }
+          if (p.y < -30) p.y = h + 20;
+          if (p.y > h + 30) p.y = -20;
+
+          var c = pal.colors[p.colorIdx];
+          var glow = 0.55 + 0.45 * Math.sin(p.phase);
+          var alpha = pal.particleAlpha * glow;
+
+          // Soft halo
+          var halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.2);
+          halo.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (alpha * 0.55) + ")");
+          halo.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 5.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bright core
+          ctx.fillStyle = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + alpha + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Subtle luminous links to nearby particles
+          for (var j = i + 1; j < particles.length; j++) {
+            var q = particles[j];
+            var dx = p.x - q.x;
+            var dy = p.y - q.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < linkDist * linkDist) {
+              var ratio = 1 - Math.sqrt(d2) / linkDist;
+              ctx.strokeStyle = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (ratio * pal.lineAlpha) + ")";
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("mousemove", function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }, { passive: true });
+      window.addEventListener("mouseleave", function () {
+        mouse.active = false;
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      resize();
+      rafId = requestAnimationFrame(frame);
+    } catch (_) {}
+  })();
 
   // ── Travel card template builder (shared by Homepage & /travel/) ──
   function formatMiniLeg(leg) {
