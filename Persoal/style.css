@@ -19,12 +19,13 @@
 }
 
 :root {
-  --bg: #0c0d10;
-  --bg-elevated: #13151a;
-  --bg-elevated-hover: #191c23;
-  --bg-subtle: rgba(255, 255, 255, 0.03);
-  --bg-nav: rgba(12, 13, 16, 0.78);
-  --bg-nav-scrolled: rgba(12, 13, 16, 0.92);
+  --bg: #0b0c10;
+  --bg-elevated: rgba(19, 21, 27, 0.78);
+  --bg-elevated-solid: #13151b;
+  --bg-elevated-hover: rgba(27, 30, 39, 0.88);
+  --bg-subtle: rgba(255, 255, 255, 0.035);
+  --bg-nav: rgba(11, 12, 16, 0.72);
+  --bg-nav-scrolled: rgba(11, 12, 16, 0.9);
 
   --ink: #f2f0ea;
   --ink-secondary: #a4a7b0;
@@ -58,12 +59,13 @@
 
 /* ── Light Theme: Warm Archival Paper ── */
 html[data-theme="light"] {
-  --bg: #f5f2eb;
-  --bg-elevated: #ffffff;
-  --bg-elevated-hover: #fcfbf8;
-  --bg-subtle: rgba(20, 19, 16, 0.035);
-  --bg-nav: rgba(245, 242, 235, 0.82);
-  --bg-nav-scrolled: rgba(245, 242, 235, 0.95);
+  --bg: #f4f0e8;
+  --bg-elevated: rgba(255, 255, 255, 0.82);
+  --bg-elevated-solid: #ffffff;
+  --bg-elevated-hover: rgba(255, 255, 255, 0.96);
+  --bg-subtle: rgba(20, 19, 16, 0.038);
+  --bg-nav: rgba(244, 240, 232, 0.78);
+  --bg-nav-scrolled: rgba(244, 240, 232, 0.94);
 
   --ink: #181816;
   --ink-secondary: #52514c;
@@ -128,17 +130,49 @@ body {
   animation: pageFade 0.45s var(--ease);
 }
 
-/* Subtle architectural dot grid + warm top zenith wash */
+/* Multi-layered architectural drafting grid + breathing ambient light fields */
 body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 52% 44% at 14% 12%, rgba(217, 138, 78, 0.22), transparent 68%),
+    radial-gradient(ellipse 48% 42% at 86% 24%, rgba(99, 177, 146, 0.14), transparent 70%),
+    radial-gradient(ellipse 56% 46% at 54% 92%, rgba(122, 162, 247, 0.12), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    radial-gradient(circle, var(--dot-color) 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 72px 72px, 72px 72px, 24px 24px;
+  animation: ambientDrift 24s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] body::before {
+  background-image:
+    radial-gradient(ellipse 52% 44% at 16% 10%, rgba(184, 93, 25, 0.15), transparent 68%),
+    radial-gradient(ellipse 46% 40% at 86% 22%, rgba(47, 125, 93, 0.11), transparent 70%),
+    radial-gradient(ellipse 54% 44% at 50% 94%, rgba(59, 95, 192, 0.08), transparent 72%),
+    linear-gradient(to right, rgba(24, 24, 22, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 22, 0.032) 1px, transparent 1px),
+    radial-gradient(circle, var(--dot-color) 1.1px, transparent 1.1px);
+}
+
+/* Tactile fine grain overlay */
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 72% 42% at 15% -5%, var(--accent-dim), transparent 68%),
-    radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes ambientDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-1.5%, 1.2%, 0) scale(1.03); }
+  100% { transform: translate3d(1.5%, -1.2%, 0) scale(1.02); }
 }
 
 @keyframes pageFade {
@@ -278,7 +312,7 @@ button { font-family: inherit; }
   min-width: 268px;
   padding: 1rem;
   border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  background: var(--bg-elevated-solid);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg);
   z-index: 120;
@@ -1537,6 +1571,125 @@ html[data-theme="light"] .travel-leg-label.midway {
   }
 }
 
+/* ── v55 Atmospheric Depth, Card Spotlight & Reading Progress ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  z-index: 180;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--sage));
+  transition: width 0.08s linear;
+}
+
+/* Subtle compass/orbital architectural ring behind Hero */
+.hero-editorial::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  width: 440px;
+  height: 440px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  box-shadow: inset 0 0 0 46px transparent, inset 0 0 0 47px var(--line);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Frosted glass depth + cursor spotlight + top specular highlight */
+.hero-index-card,
+.blog-card,
+.blog-featured-card,
+.travel-card,
+.project-showcase,
+.about-card,
+.about-meta-card,
+.post {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-index-card,
+.blog-card,
+.blog-featured-card,
+.travel-card,
+.project-showcase,
+.about-card,
+.about-meta-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-index-card::before,
+.blog-card::before,
+.blog-featured-card::before,
+.travel-card::before,
+.project-showcase::before,
+.about-card::before,
+.about-meta-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 138, 78, 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+html[data-theme="light"] .hero-index-card::before,
+html[data-theme="light"] .blog-card::before,
+html[data-theme="light"] .blog-featured-card::before,
+html[data-theme="light"] .travel-card::before,
+html[data-theme="light"] .project-showcase::before,
+html[data-theme="light"] .about-card::before,
+html[data-theme="light"] .about-meta-card::before {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 93, 25, 0.1), transparent 62%);
+}
+
+.hero-index-card:hover::before,
+.blog-card:hover::before,
+.blog-featured-card:hover::before,
+.travel-card:hover::before,
+.project-showcase:hover::before,
+.about-card:hover::before,
+.about-meta-card:hover::before {
+  opacity: 1;
+}
+
+.blog-card::after,
+.travel-card::after,
+.project-showcase::after,
+.blog-featured-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.blog-card:hover::after,
+.travel-card:hover::after,
+.project-showcase:hover::after,
+.blog-featured-card:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 980px) {
+  .hero-editorial::after {
+    display: none;
+  }
+}
+
 .travel-leg-route {
   font-size: 1rem;
   font-weight: 600;
@@ -1807,7 +1960,7 @@ html[data-theme="light"] .travel-leg-label.midway {
   max-width: 520px;
   padding: 2rem;
   border-radius: var(--radius-lg);
-  background: var(--bg-elevated);
+  background: var(--bg-elevated-solid);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg);
   transform: translateY(10px);

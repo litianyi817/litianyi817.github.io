@@ -4,13 +4,13 @@
   const footerEl = document.getElementById("footer");
 
   if (headerEl) {
-    fetch("/Persoal/components/header.html?v=50")
+    fetch("/Persoal/components/header.html?v=55")
       .then(function (r) { return r.text(); })
       .then(function (h) { headerEl.innerHTML = h; });
   }
 
   if (footerEl) {
-    fetch("/Persoal/components/footer.html?v=50")
+    fetch("/Persoal/components/footer.html?v=55")
       .then(function (r) { return r.text(); })
       .then(function (h) {
         footerEl.innerHTML = h;
@@ -263,6 +263,43 @@
   }
   observeStaggerItems();
 
+  // ── Scroll reading progress bar ──
+  (function initScrollProgress() {
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = pct + "%";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+    update();
+  })();
+
+  // ── Card cursor spotlight ──
+  function bindSpotlights() {
+    var selector = ".hero-index-card, .blog-card, .blog-featured-card, .travel-card, .project-showcase, .about-card, .about-meta-card";
+    document.querySelectorAll(selector).forEach(function (card) {
+      if (card.dataset.spotBound) return;
+      card.dataset.spotBound = "1";
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+  bindSpotlights();
+
   // ── Travel card template builder (shared by Homepage & /travel/) ──
   function formatMiniLeg(leg) {
     if (!leg) return "待补充";
@@ -320,6 +357,7 @@
             );
           }).join("");
           observeStaggerItems();
+          bindSpotlights();
         }
       })
       .catch(function () {
@@ -338,6 +376,7 @@
         if (travelPreviewEl) {
           travelPreviewEl.innerHTML = travels.slice(0, 3).map(renderTravelCard).join("");
           observeStaggerItems();
+          bindSpotlights();
         }
       })
       .catch(function () {
@@ -381,6 +420,7 @@
         }
         blogListEl.innerHTML = h;
         observeStaggerItems();
+        bindSpotlights();
       })
       .catch(function () {
         blogListEl.innerHTML = '<p class="empty-state">加载失败，请稍后重试。</p>';
@@ -399,6 +439,7 @@
         }
         travelListEl.innerHTML = travels.map(renderTravelCard).join("");
         observeStaggerItems();
+        bindSpotlights();
       })
       .catch(function () {
         travelListEl.innerHTML = '<p class="empty-state">加载失败，请稍后重试。</p>';
