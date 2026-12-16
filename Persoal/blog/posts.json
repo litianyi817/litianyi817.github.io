@@ -1,5 +1,13 @@
 [
   {
+    "slug": "gemini-4-neon-upgrade-site",
+    "title": "使用 Gemini 4 Neon 重构优化个人网站与多项目部署全记录",
+    "date": "2026-12-16",
+    "time": "13:20",
+    "summary": "记录借助 Gemini 4 Neon 将 GitHub Pages 重组为多项目同级结构、完成 96 处根路径迁移，并优化首页展示与前端交互细节的全过程。",
+    "url": "/Persoal/blog/posts/gemini-4-neon-upgrade-site.html"
+  },
+  {
     "slug": "claude-code-deepseek-build-site",
     "title": "使用 Claude Code + DeepSeek v4 pro 搭建个人网站全记录",
     "date": "2026-05-16",

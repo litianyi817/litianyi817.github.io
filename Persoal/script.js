@@ -3,8 +3,8 @@
   const headerEl = document.getElementById("header");
   const footerEl = document.getElementById("footer");
 
-  if (headerEl) fetch("/Persoal/components/header.html?v=47").then(r => r.text()).then(h => headerEl.innerHTML = h);
-  if (footerEl) fetch("/Persoal/components/footer.html?v=47").then(r => r.text()).then(function (h) {
+  if (headerEl) fetch("/Persoal/components/header.html?v=48").then(r => r.text()).then(h => headerEl.innerHTML = h);
+  if (footerEl) fetch("/Persoal/components/footer.html?v=48").then(r => r.text()).then(function (h) {
     footerEl.innerHTML = h;
     observeStaggerItems();
   });
@@ -88,7 +88,17 @@
           applySetting(key, val);
         });
       });
+      syncSettingsUI();
     }
+
+    // ── Highlight active nav link ──
+    var path = window.location.pathname;
+    navEl.querySelectorAll(".nav-links a[href]").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (href && href.indexOf("/Persoal/") === 0 && href !== "/Persoal/") {
+        if (path.indexOf(href) === 0) a.classList.add("active");
+      }
+    });
   }
 
   // ── Settings engine ──
@@ -98,23 +108,31 @@
     try { localStorage.setItem("site_" + key, val); } catch (_) {}
   }
 
+  function syncSettingsUI() {
+    var panel = document.getElementById("settingsPanel");
+    if (!panel) return;
+    ["theme", "font", "fsize", "width"].forEach(function (key) {
+      var saved;
+      try { saved = localStorage.getItem("site_" + key); } catch (_) {}
+      if (!saved) return;
+      var group = panel.querySelector('.settings-options[data-key="' + key + '"]');
+      if (group) {
+        group.querySelectorAll(".settings-option").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.value === saved);
+        });
+      }
+    });
+  }
+
   (function restoreSettings() {
     ["theme", "font", "fsize", "width"].forEach(function (key) {
       var saved;
       try { saved = localStorage.getItem("site_" + key); } catch (_) {}
       if (saved) {
         document.documentElement.setAttribute("data-" + key, saved);
-        var panel = document.getElementById("settingsPanel");
-        if (panel) {
-          var group = panel.querySelector('.settings-options[data-key="' + key + '"]');
-          if (group) {
-            group.querySelectorAll(".settings-option").forEach(function (b) {
-              b.classList.toggle("active", b.dataset.value === saved);
-            });
-          }
-        }
       }
     });
+    syncSettingsUI();
   })();
 
   // ── Time-based greeting ──
@@ -266,9 +284,11 @@
   }
   observeStaggerItems();
 
-  // ── Blog card hover effect ──
+  // ── Card hover effect ──
   function bindCardHover() {
-    document.querySelectorAll(".blog-card").forEach(card => {
+    document.querySelectorAll(".blog-card, .explore-card").forEach(card => {
+      if (card.dataset.hoverBound) return;
+      card.dataset.hoverBound = "1";
       card.addEventListener("mousemove", e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -343,9 +363,9 @@
             '</a>';
           });
           h += '</div>';
-          bindCardHover();
         }
         blogListEl.innerHTML = h || '<p class="empty-state">还没有文章，敬请期待。</p>';
+        bindCardHover();
         observeStaggerItems();
       })
       .catch(() => {

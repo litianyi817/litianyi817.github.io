@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Litianyi - Personal site, blog, and notes on technology and more.">
+  <meta name="description" content="Litianyi - Personal site, blog, projects, and notes on technology and more.">
   <title>Litianyi</title>
   <link rel="preload" href="/Persoal/assets/bg.png" as="image">
-  <link rel="stylesheet" href="/Persoal/style.css?v=47">
+  <link rel="stylesheet" href="/Persoal/style.css?v=48">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>L</text></svg>">
 </head>
 <body>
@@ -20,9 +20,10 @@
       <div class="hero-content">
         <p class="greeting" id="timeGreeting"></p>
         <h1>Welcome Back</h1>
-        <p class="subtitle">探索技术  记录思考  分享见解</p>
+        <p class="subtitle">探索技术 · 记录思考 · 构建作品</p>
         <div class="hero-links">
           <a href="/Persoal/blog/" class="btn-primary">阅读博客</a>
+          <a href="#explore" class="btn-ghost">精选板块</a>
           <button class="btn-ghost" id="aboutTrigger">了解更多</button>
         </div>
       </div>
@@ -31,15 +32,48 @@
       </div>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <p class="section-label stagger-item" data-delay="0">About</p>
-        <h2 class="section-title stagger-item" data-delay="60">关于我</h2>
-        <div class="about-text fade-in">
-          <p>你好，我是 Litianyi。一名对计算机技术充满热情的开发者。</p>
-          <p>这里是我记录技术探索、项目实践和日常思考的空间。我相信写作是整理思绪最好的方式，也希望通过博客与更多志同道合的朋友交流。</p>
-          <p>如果你有任何想法或建议，欢迎通过邮件联系我：<a href="mailto:lty2375141447@gmail.com">lty2375141447@gmail.com</a></p>
+    <!-- Explore & Projects -->
+    <section class="section" id="explore">
+      <div class="container-wide">
+        <p class="section-label stagger-item" data-delay="0">Explore</p>
+        <h2 class="section-title stagger-item" data-delay="60">精选项目与板块</h2>
+        <div class="explore-grid">
+          <a class="explore-card explore-card-featured stagger-item" data-delay="80" href="/daodejing-energy-station/">
+            <div class="explore-card-top">
+              <span class="explore-tag explore-tag-accent">Featured Project</span>
+              <span class="explore-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>道法自然 · 能量平衡站</h3>
+            <p>《道德经》互动展卷网页——以水墨 Canvas 粒子、宣纸肌理与全屏演播体验，呈现东方哲学与当代能量平衡。</p>
+            <span class="explore-meta">/daodejing-energy-station/</span>
+          </a>
+
+          <a class="explore-card stagger-item" data-delay="140" href="/Persoal/plan/">
+            <div class="explore-card-top">
+              <span class="explore-tag">Plan</span>
+              <span class="explore-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>旅行规划地图</h3>
+            <p>交互式 SVG 航线与高铁路线图，支持按国家筛选城市、缩放查看真实航班与票价详情。</p>
+          </a>
+
+          <a class="explore-card stagger-item" data-delay="200" href="/Persoal/travel/">
+            <div class="explore-card-top">
+              <span class="explore-tag">Travel</span>
+              <span class="explore-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>旅行与访学记录</h3>
+            <p>记录新加坡 NTU 跨学科人工智能访学以及各地旅途中的见闻与思考。</p>
+          </a>
+
+          <a class="explore-card stagger-item" data-delay="260" href="/Persoal/notes/">
+            <div class="explore-card-top">
+              <span class="explore-tag">Notes</span>
+              <span class="explore-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>轻量技术笔记</h3>
+            <p>随手整理的开发片段、问题排查备忘与日常灵感记录。</p>
+          </a>
         </div>
       </div>
     </section>
@@ -56,10 +90,44 @@
         </a>
       </div>
     </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container-wide">
+        <p class="section-label stagger-item" data-delay="0">About</p>
+        <h2 class="section-title stagger-item" data-delay="60">关于我</h2>
+        <div class="about-grid fade-in">
+          <div class="about-card">
+            <p>你好，我是 <strong>Litianyi</strong>，一名对计算机技术充满热情的开发者。</p>
+            <p>这里是我记录技术探索、AI 工程实践和日常思考的空间。我相信写作是整理思绪最好的方式，也希望通过公开构建与更多志同道合的朋友交流。</p>
+            <p>欢迎通过邮件交流想法或建议：<a href="mailto:lty2375141447@gmail.com">lty2375141447@gmail.com</a></p>
+          </div>
+          <div class="about-meta-card">
+            <div class="about-meta-block">
+              <span class="about-meta-label">关注方向</span>
+              <div class="focus-tags">
+                <span class="focus-tag">Web 前端</span>
+                <span class="focus-tag">AI 协作开发</span>
+                <span class="focus-tag">静态站点架构</span>
+                <span class="focus-tag">效率工具流</span>
+              </div>
+            </div>
+            <div class="about-meta-block">
+              <span class="about-meta-label">快捷入口</span>
+              <div class="about-quick-links">
+                <a href="https://github.com/litianyi817" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="/Persoal/blog/">全部博客 →</a>
+                <a href="/Persoal/personal/">Personal →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="footer"></div>
 
-  <script src="/Persoal/script.js?v=47"></script>
+  <script src="/Persoal/script.js?v=48"></script>
 </body>
 </html>
