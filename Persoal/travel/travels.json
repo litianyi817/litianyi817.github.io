@@ -11,15 +11,19 @@
     "summary": "从天府到狮城，十日 AI 访学之旅。牛车水、圣淘沙、NTU、NUS 的见闻与思考。",
     "outbound": {
       "mode": "航班",
-      "from": "成都天府 TFU",
-      "to": "新加坡樟宜 SIN",
+      "fromCode": "TFU",
+      "from": "成都天府国际机场",
+      "toCode": "SIN",
+      "to": "新加坡樟宜国际机场",
       "carrier": "中国国际航空 CA404",
       "note": "直飞入境狮城"
     },
     "inbound": {
       "mode": "航班",
-      "from": "新加坡樟宜 SIN",
-      "to": "成都天府 TFU",
+      "fromCode": "SIN",
+      "from": "新加坡樟宜国际机场",
+      "toCode": "TFU",
+      "to": "成都天府国际机场",
       "carrier": "中国国际航空 CA403",
       "note": "直飞返回成都"
     },
@@ -37,14 +41,14 @@
     "tags": ["江西", "南昌", "景德镇", "赣州"],
     "summary": "七日江西行，从英雄城南昌到瓷都景德镇，再到客家摇篮赣州。",
     "outbound": {
-      "mode": "出发",
+      "mode": "轨道交通",
       "from": "出发地",
       "to": "江西南昌",
       "carrier": "抵达首站 · 英雄城南昌",
       "note": "开启赣鄱七日文化线路"
     },
     "inbound": {
-      "mode": "返程",
+      "mode": "轨道交通",
       "from": "江西赣州",
       "to": "返程归途",
       "carrier": "自末站 · 客家摇篮赣州返程",
@@ -65,13 +69,15 @@
     "summary": "飞往哈尔滨，一路南下雪乡、吉林、雾凇岛，感受东北冬季的壮美风光。",
     "outbound": {
       "mode": "航班",
-      "from": "出发地",
-      "to": "哈尔滨",
+      "fromCode": "DEP",
+      "from": "出发机场",
+      "toCode": "HRB",
+      "to": "哈尔滨太平国际机场",
       "carrier": "直飞冰城哈尔滨",
       "note": "由北向南开启冰雪之旅"
     },
     "inbound": {
-      "mode": "返程",
+      "mode": "其他",
       "from": "吉林 · 雾凇岛",
       "to": "返程归途",
       "carrier": "自吉林返程",

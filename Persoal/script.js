@@ -4,13 +4,13 @@
   const footerEl = document.getElementById("footer");
 
   if (headerEl) {
-    fetch("/Persoal/components/header.html?v=49")
+    fetch("/Persoal/components/header.html?v=50")
       .then(function (r) { return r.text(); })
       .then(function (h) { headerEl.innerHTML = h; });
   }
 
   if (footerEl) {
-    fetch("/Persoal/components/footer.html?v=49")
+    fetch("/Persoal/components/footer.html?v=50")
       .then(function (r) { return r.text(); })
       .then(function (h) {
         footerEl.innerHTML = h;
@@ -264,9 +264,20 @@
   observeStaggerItems();
 
   // ── Travel card template builder (shared by Homepage & /travel/) ──
+  function formatMiniLeg(leg) {
+    if (!leg) return "待补充";
+    var mode = leg.mode || "其他";
+    if (mode === "航班") {
+      var fromPart = (leg.fromCode ? '<strong class="mini-iata">' + leg.fromCode + '</strong> ' : '') + (leg.from || "");
+      var toPart = (leg.toCode ? '<strong class="mini-iata">' + leg.toCode + '</strong> ' : '') + (leg.to || "");
+      return '<span class="mini-mode">' + mode + '</span> ' + fromPart + ' → ' + toPart;
+    }
+    return '<span class="mini-mode">' + mode + '</span> ' + (leg.from || "待补充") + ' → ' + (leg.to || "待补充");
+  }
+
   function renderTravelCard(t, index) {
-    var outText = t.outbound ? (t.outbound.from + " → " + t.outbound.to) : "待补充";
-    var inText = t.inbound ? (t.inbound.from + " → " + t.inbound.to) : "待补充";
+    var outHtml = formatMiniLeg(t.outbound);
+    var inHtml = formatMiniLeg(t.inbound);
     var stopsHtml = (t.stops || []).map(function (s) {
       return '<span class="travel-stop-chip">' + s + '</span>';
     }).join("");
@@ -279,8 +290,8 @@
         '</div>' +
         '<h3>' + t.title + '</h3>' +
         '<div class="travel-route-mini">' +
-          '<div class="travel-route-row"><span class="travel-route-pill out">去程</span><span>' + outText + '</span></div>' +
-          '<div class="travel-route-row"><span class="travel-route-pill in">回程</span><span>' + inText + '</span></div>' +
+          '<div class="travel-route-row"><span class="travel-route-pill out">去程</span><span>' + outHtml + '</span></div>' +
+          '<div class="travel-route-row"><span class="travel-route-pill in">回程</span><span>' + inHtml + '</span></div>' +
         '</div>' +
         '<p class="travel-card-summary">' + t.summary + '</p>' +
         (stopsHtml ? '<div class="travel-card-stops">' + stopsHtml + '</div>' : '') +

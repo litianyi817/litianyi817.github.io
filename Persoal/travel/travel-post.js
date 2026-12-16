@@ -6,6 +6,8 @@
   var headerSlot = document.getElementById("travelHeader");
   var sheetSlot = document.getElementById("travelSheet");
 
+  var ALLOWED_MODES = ["航班", "轨道交通", "汽车", "轮渡", "其他"];
+
   function esc(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -14,16 +16,51 @@
       .replace(/"/g, "&quot;");
   }
 
+  function normalizeMode(mode) {
+    return ALLOWED_MODES.indexOf(mode) !== -1 ? mode : "其他";
+  }
+
+  function renderFlightEndpoints(d) {
+    var fromCode = d.fromCode || "---";
+    var toCode = d.toCode || "---";
+    var fromName = d.from || "出发机场";
+    var toName = d.to || "到达机场";
+    return (
+      '<div class="travel-flight-route">' +
+        '<div class="travel-airport">' +
+          '<span class="travel-airport-code">' + esc(fromCode) + '</span>' +
+          '<span class="travel-airport-name">' + esc(fromName) + '</span>' +
+        '</div>' +
+        '<div class="travel-flight-connector" aria-hidden="true">' +
+          '<span class="travel-flight-line"></span>' +
+          '<span class="travel-flight-plane">&#9992;</span>' +
+          '<span class="travel-flight-line"></span>' +
+        '</div>' +
+        '<div class="travel-airport travel-airport-end">' +
+          '<span class="travel-airport-code">' + esc(toCode) + '</span>' +
+          '<span class="travel-airport-name">' + esc(toName) + '</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderLeg(type, label, data) {
     var d = data || {};
-    var route = (d.from || "待补充") + " → " + (d.to || "待补充");
+    var mode = normalizeMode(d.mode);
+    var routeHtml = (mode === "航班")
+      ? renderFlightEndpoints(d)
+      : '<div class="travel-leg-route">' + esc((d.from || "待补充") + " → " + (d.to || "待补充")) + '</div>';
+
     return (
       '<div class="travel-leg-card">' +
         '<div class="travel-leg-head">' +
           '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
-          (d.mode ? '<span class="travel-leg-mode">' + esc(d.mode) + '</span>' : '') +
+          '<span class="travel-mode-badge">' +
+            '<span class="travel-mode-key">出行方式</span>' +
+            '<span class="travel-mode-val">' + esc(mode) + '</span>' +
+          '</span>' +
         '</div>' +
-        '<div class="travel-leg-route">' + esc(route) + '</div>' +
+        routeHtml +
         (d.carrier ? '<div class="travel-leg-carrier">' + esc(d.carrier) + '</div>' : '') +
         (d.note ? '<div class="travel-leg-note">' + esc(d.note) + '</div>' : '') +
       '</div>'
@@ -58,7 +95,7 @@
         }).join("");
 
         sheetSlot.innerHTML =
-          '<section class="travel-sheet" aria-label="行程概览">' +
+          '<section class="travel-sheet" aria-label="出行方式与行程概览">' +
             '<div class="travel-dest-bar">' +
               '<div class="travel-dest-left">' +
                 (item.flag ? '<span class="travel-dest-flag">' + esc(item.flag) + '</span>' : '') +
