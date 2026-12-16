@@ -3,8 +3,8 @@
   const headerEl = document.getElementById("header");
   const footerEl = document.getElementById("footer");
 
-  if (headerEl) fetch("/components/header.html?v=47").then(r => r.text()).then(h => headerEl.innerHTML = h);
-  if (footerEl) fetch("/components/footer.html?v=47").then(r => r.text()).then(function (h) {
+  if (headerEl) fetch("/Persoal/components/header.html?v=47").then(r => r.text()).then(h => headerEl.innerHTML = h);
+  if (footerEl) fetch("/Persoal/components/footer.html?v=47").then(r => r.text()).then(function (h) {
     footerEl.innerHTML = h;
     observeStaggerItems();
   });
@@ -281,7 +281,7 @@
   // ── Blog preview on home page ──
   const previewEl = document.getElementById("blogPreview");
   if (previewEl) {
-    fetch("/blog/posts.json?v=" + Date.now())
+    fetch("/Persoal/blog/posts.json?v=" + Date.now())
       .then(r => r.json())
       .then(posts => {
         const recent = posts.slice(0, 3);
@@ -304,7 +304,7 @@
   // ── Blog list page ──
   const blogListEl = document.getElementById("blogList");
   if (blogListEl) {
-    fetch("/blog/posts.json?v=" + Date.now())
+    fetch("/Persoal/blog/posts.json?v=" + Date.now())
       .then(r => r.json())
       .then(posts => {
         if (!posts.length) {
@@ -326,7 +326,7 @@
         var h = '';
         if (recent) {
           h += '<div class="blog-featured stagger-item" data-delay="0">' +
-            '<a class="blog-featured-card" href="/blog/posts/' + recent.slug + '.html">' +
+            '<a class="blog-featured-card" href="/Persoal/blog/posts/' + recent.slug + '.html">' +
             '<div class="blog-featured-date">' + recent.date + (recent.time ? " " + recent.time : "") + '</div>' +
             '<h2>' + recent.title + '</h2>' +
             '<p>' + recent.summary + '</p>' +
@@ -336,7 +336,7 @@
         if (rest.length > 0) {
           h += '<div class="blog-grid" style="max-width:var(--content-width);margin:0 auto">';
           rest.forEach(function (p, i) {
-            h += '<a class="blog-card stagger-item" data-delay="' + (i * 100) + '" href="/blog/posts/' + p.slug + '.html">' +
+            h += '<a class="blog-card stagger-item" data-delay="' + (i * 100) + '" href="/Persoal/blog/posts/' + p.slug + '.html">' +
               '<div class="blog-card-date">' + p.date + (p.time ? " " + p.time : "") + '</div>' +
               '<h3>' + p.title + '</h3>' +
               '<p>' + p.summary + '</p>' +
@@ -356,7 +356,7 @@
   // ── Notes list page ──
   const notesListEl = document.getElementById("notesList");
   if (notesListEl) {
-    fetch("/notes/notes.json?v=" + Date.now())
+    fetch("/Persoal/notes/notes.json?v=" + Date.now())
       .then(r => r.json())
       .then(notes => {
         if (!notes.length) {
@@ -382,7 +382,7 @@
   // ── Travel list page ──
   const travelListEl = document.getElementById("travelList");
   if (travelListEl) {
-    fetch("/travel/travels.json?v=" + Date.now())
+    fetch("/Persoal/travel/travels.json?v=" + Date.now())
       .then(r => r.json())
       .then(travels => {
         if (!travels.length) {
