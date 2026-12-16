@@ -30,6 +30,7 @@
         '<div class="travel-airport">' +
           '<span class="travel-airport-code">' + esc(fromCode) + '</span>' +
           '<span class="travel-airport-name">' + esc(fromName) + '</span>' +
+          (d.depTime ? '<span class="travel-airport-time">' + esc(d.depTime) + '</span>' : '') +
         '</div>' +
         '<div class="travel-flight-connector" aria-hidden="true">' +
           '<span class="travel-flight-line"></span>' +
@@ -39,7 +40,55 @@
         '<div class="travel-airport travel-airport-end">' +
           '<span class="travel-airport-code">' + esc(toCode) + '</span>' +
           '<span class="travel-airport-name">' + esc(toName) + '</span>' +
+          (d.arrTime ? '<span class="travel-airport-time">' + esc(d.arrTime) + '</span>' : '') +
         '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderTransferLeg(type, label, d, mode) {
+    var subLegs = d.subLegs || [];
+    var hub = d.transfer || {};
+    var partsHtml = "";
+
+    subLegs.forEach(function (seg, idx) {
+      partsHtml +=
+        '<div class="transfer-stage">' +
+          '<div class="transfer-stage-meta">' +
+            '<span class="transfer-stage-index">第 ' + (idx + 1) + ' 段</span>' +
+            (seg.date ? '<span class="transfer-stage-date">' + esc(seg.date) + '</span>' : '') +
+            (seg.carrier ? '<span class="transfer-stage-carrier">' + esc(seg.carrier) + '</span>' : '') +
+          '</div>' +
+          renderFlightEndpoints(seg) +
+        '</div>';
+
+      if (idx === 0 && subLegs.length > 1) {
+        partsHtml +=
+          '<div class="transfer-hub-node">' +
+            '<span class="transfer-hub-line" aria-hidden="true"></span>' +
+            '<div class="transfer-hub-pill">' +
+              '<span class="transfer-hub-icon" aria-hidden="true">&#8644;</span>' +
+              '<span class="transfer-hub-label">' + esc(hub.label || "转机") + '</span>' +
+              (hub.code ? '<strong class="transfer-hub-code">' + esc(hub.code) + '</strong>' : '') +
+              (hub.airport ? '<span class="transfer-hub-airport">' + esc(hub.airport) + '</span>' : '') +
+              (hub.duration ? '<span class="transfer-hub-dur">' + esc(hub.duration) + '</span>' : '') +
+            '</div>' +
+            '<span class="transfer-hub-line" aria-hidden="true"></span>' +
+          '</div>';
+      }
+    });
+
+    return (
+      '<div class="travel-leg-card is-transfer">' +
+        '<div class="travel-leg-head">' +
+          '<div class="travel-leg-head-left">' +
+            '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
+            '<span class="travel-transfer-badge">转机 · ' + (subLegs.length - 1) + ' STOP</span>' +
+            (d.date ? '<span class="travel-leg-date">' + esc(d.date) + '</span>' : '') +
+          '</div>' +
+          '<span class="travel-mode-badge">出行方式 · ' + esc(mode) + '</span>' +
+        '</div>' +
+        '<div class="transfer-flow">' + partsHtml + '</div>' +
       '</div>'
     );
   }
@@ -47,6 +96,11 @@
   function renderLeg(type, label, data) {
     var d = data || {};
     var mode = normalizeMode(d.mode);
+
+    if (d.subLegs && d.subLegs.length > 1) {
+      return renderTransferLeg(type, label, d, mode);
+    }
+
     var routeHtml = (mode === "航班")
       ? renderFlightEndpoints(d)
       : '<div class="travel-leg-route">' + esc((d.from || "待补充") + " → " + (d.to || "待补充")) + '</div>';
@@ -54,42 +108,15 @@
     return (
       '<div class="travel-leg-card">' +
         '<div class="travel-leg-head">' +
-          '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
+          '<div class="travel-leg-head-left">' +
+            '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
+            (d.date ? '<span class="travel-leg-date">' + esc(d.date) + '</span>' : '') +
+          '</div>' +
           '<span class="travel-mode-badge">出行方式 · ' + esc(mode) + '</span>' +
         '</div>' +
         routeHtml +
         (d.carrier ? '<div class="travel-leg-carrier">' + esc(d.carrier) + '</div>' : '') +
         (d.note ? '<div class="travel-leg-note">' + esc(d.note) + '</div>' : '') +
-      '</div>'
-    );
-  }
-
-  function renderSegments(segments) {
-    if (!segments || !segments.length) return "";
-    var rows = segments.map(function (seg) {
-      return (
-        '<div class="travel-seg-row">' +
-          '<span class="travel-seg-date">' + esc(seg.date) + '</span>' +
-          '<span class="travel-seg-route">' +
-            '<strong class="travel-seg-code">' + esc(seg.fromCode) + '</strong> ' +
-            '<span class="travel-seg-name">' + esc(seg.from) + '</span>' +
-            '<span class="travel-seg-time">(' + esc(seg.depTime) + ')</span>' +
-            ' <span class="travel-seg-arrow">→</span> ' +
-            '<strong class="travel-seg-code">' + esc(seg.toCode) + '</strong> ' +
-            '<span class="travel-seg-name">' + esc(seg.to) + '</span>' +
-            '<span class="travel-seg-time">(' + esc(seg.arrTime) + ')</span>' +
-          '</span>' +
-          '<span class="travel-seg-carrier">' + esc(seg.carrier) + '</span>' +
-        '</div>'
-      );
-    }).join("");
-    return (
-      '<div class="travel-segments">' +
-        '<div class="travel-segments-head">' +
-          '<span class="travel-stops-title">全程航段 · Flight Log</span>' +
-          '<span class="travel-seg-count">' + segments.length + ' 段</span>' +
-        '</div>' +
-        '<div class="travel-segments-list">' + rows + '</div>' +
       '</div>'
     );
   }
@@ -121,6 +148,14 @@
           return '<span class="travel-stop-node">' + esc(s) + '</span>';
         }).join("");
 
+        var legsHtml = renderLeg("outbound", "去程 · Outbound", item.outbound);
+        if (item.midways && item.midways.length) {
+          item.midways.forEach(function (m, idx) {
+            legsHtml += renderLeg("midway", m.label || ("途中 · 0" + (idx + 1)), m);
+          });
+        }
+        legsHtml += renderLeg("inbound", "回程 · Inbound", item.inbound);
+
         sheetSlot.innerHTML =
           '<section class="travel-sheet" aria-label="出行方式与行程概览">' +
             '<div class="travel-dest-bar">' +
@@ -133,11 +168,7 @@
               '</div>' +
               (item.duration ? '<span class="travel-duration-pill">' + esc(item.duration) + '</span>' : '') +
             '</div>' +
-            '<div class="travel-legs-grid">' +
-              renderLeg("outbound", "去程 · Outbound", item.outbound) +
-              renderLeg("inbound", "回程 · Inbound", item.inbound) +
-            '</div>' +
-            renderSegments(item.segments) +
+            '<div class="travel-legs-grid">' + legsHtml + '</div>' +
             (stopsHtml ? '<div class="travel-stops-bar"><span class="travel-stops-title">足迹</span>' + stopsHtml + '</div>' : '') +
           '</section>' +
           '<div class="travel-body-label">正文 · Journal</div>';
