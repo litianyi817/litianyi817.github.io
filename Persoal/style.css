@@ -1225,26 +1225,19 @@ html[data-theme="light"] .btn-primary:hover {
 }
 
 .travel-mode-badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-elevated);
-  overflow: hidden;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-}
-
-.travel-mode-key {
-  padding: 0.16rem 0.5rem;
-  color: var(--ink-muted);
-  background: var(--bg-subtle);
-  border-right: 1px solid var(--line);
-}
-
-.travel-mode-val {
-  padding: 0.16rem 0.58rem;
-  color: var(--ink);
   font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(122, 162, 247, 0.14);
+  color: #8bb0ff;
+}
+
+html[data-theme="light"] .travel-mode-badge {
+  background: rgba(59, 95, 192, 0.11);
+  color: #3456b3;
 }
 
 /* Boarding-Pass Airport Endpoints (Flight mode) */

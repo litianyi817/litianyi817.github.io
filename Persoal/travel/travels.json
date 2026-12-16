@@ -12,18 +12,18 @@
     "outbound": {
       "mode": "航班",
       "fromCode": "TFU",
-      "from": "成都天府国际机场",
+      "from": "成都天府",
       "toCode": "SIN",
-      "to": "新加坡樟宜国际机场",
+      "to": "新加坡樟宜",
       "carrier": "中国国际航空 CA404",
       "note": "直飞入境狮城"
     },
     "inbound": {
       "mode": "航班",
       "fromCode": "SIN",
-      "from": "新加坡樟宜国际机场",
+      "from": "新加坡樟宜",
       "toCode": "TFU",
-      "to": "成都天府国际机场",
+      "to": "成都天府",
       "carrier": "中国国际航空 CA403",
       "note": "直飞返回成都"
     },
@@ -72,7 +72,7 @@
       "fromCode": "DEP",
       "from": "出发机场",
       "toCode": "HRB",
-      "to": "哈尔滨太平国际机场",
+      "to": "哈尔滨太平",
       "carrier": "直飞冰城哈尔滨",
       "note": "由北向南开启冰雪之旅"
     },

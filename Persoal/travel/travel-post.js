@@ -55,10 +55,7 @@
       '<div class="travel-leg-card">' +
         '<div class="travel-leg-head">' +
           '<span class="travel-leg-label ' + type + '">' + label + '</span>' +
-          '<span class="travel-mode-badge">' +
-            '<span class="travel-mode-key">出行方式</span>' +
-            '<span class="travel-mode-val">' + esc(mode) + '</span>' +
-          '</span>' +
+          '<span class="travel-mode-badge">出行方式 · ' + esc(mode) + '</span>' +
         '</div>' +
         routeHtml +
         (d.carrier ? '<div class="travel-leg-carrier">' + esc(d.carrier) + '</div>' : '') +
